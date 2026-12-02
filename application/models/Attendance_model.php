@@ -1818,31 +1818,14 @@ class Attendance_model extends CI_Model
         $this->db->select('e.user_id AS emp_id, e.first_name, e.last_name');
         $this->db->from('xin_employees e');
         $this->db->join('xin_employee_left_resign lr', 'lr.emp_id = e.user_id', 'left');
-        
-        // চলতি মাসের পে-স্লিপ টেবিলের সাথে LEFT JOIN
-        $this->db->join('xin_salary_payslips sp', 'sp.employee_id = e.user_id AND sp.salary_month = "'.$month_str.'"', 'left');
-
-        // [শর্ত ১]: Hold (salary_type = 2) হলে Regular লিস্টে কোনোভাবেই আসবে না
-        $this->db->group_start();
-            $this->db->where('sp.salary_type IS NULL'); // এখনও প্রসেস করা হয়নি
-            $this->db->or_where('sp.salary_type !=', 2); // প্রসেস হলেও Hold নয়
-        $this->db->group_end();
 
         if ($status == 1) {
             // ACTIVE EMPLOYEES
-            $this->db->group_start();
-                $this->db->where_in('e.status', [1, 4, 5]);
-                $this->db->or_group_start();
-                    $this->db->where('sp.salary_type', 3); // প্রসেস হলেও Hold নয়
-                    $this->db->where_in('e.status', [2, 3]);
-                    $this->db->where('lr.effective_date >=', $first_date)->where('lr.effective_date <', $second_date);
-                $this->db->group_end();
-            $this->db->group_end();
+            $this->db->where_in('e.status', [1, 4, 5]);
         } elseif ($status == 2) {
-            // INACTIVE EMPLOYEES (শুধুমাত্র চলতি মাসে কার্যকর হওয়া Left/Resign)
+            // INACTIVE EMPLOYEES (Left/Resign effective in selected month)
             $this->db->where_in('e.status', [2, 3]);
             $this->db->where('lr.effective_date >=', $first_date)->where('lr.effective_date <=', $second_date);
-            $this->db->where('sp.salary_type !=', 3); // প্রসেস হলেও Hold নয়
         }
 
         if ($emp_type) {

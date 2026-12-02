@@ -94,9 +94,9 @@
                     style="margin-top: 30px;">
 
                     <button class="btn btn-sm mr-5 sbtn mt-2" onclick="leave_monthly()">Leave Manage</button>
-                    <button class="btn btn-sm mr-5 sbtn mt-2" onclick="absent_monthly()">Monthly Absent</button>
+                    <!-- <button class="btn btn-sm mr-5 sbtn mt-2" onclick="absent_monthly()">Monthly Absent</button>
                     <button class="btn btn-sm mr-5 sbtn mt-2" onclick="yerly_leave()">Yerly Leave</button>
-                    <button class="btn btn-sm mr-5 sbtn mt-2" onclick="yerly_leave_earn_list()">Yerly Leave Earn list</button>
+                    <button class="btn btn-sm mr-5 sbtn mt-2" onclick="yerly_leave_earn_list()">Yerly Leave Earn list</button> -->
                     <button class="btn btn-sm mr-5 sbtn mt-2" onclick="leave_app()">Leave Application List</button>
 
                 </div>

@@ -272,8 +272,8 @@
                 <?php $this->load->view('admin/filter'); ?>
                 <div class="col-md-12 text-right">
                     <div class="form-group"> &nbsp;
-                        <button class="btn btn-primary" onclick="remote_attn_process()">Remote Process</button>
-                        <button class="btn btn-success" onclick="attn_final_process()">Final Process</button>
+                        <!-- <button class="btn btn-primary" onclick="remote_attn_process()">Remote Process</button>
+                        <button class="btn btn-success" onclick="attn_final_process()">Final Process</button> -->
                         <button class="btn btn-primary" onclick="date_between_attn_process()">Date between Process</button>
                         <button class="btn btn-success" onclick="attn_process()">Process</button>
                     </div>
@@ -292,9 +292,10 @@
                 <h3 class="box-title" id="report"> Emp. Report
                 </h3>
                 <div class="box-tools pull-right">
-                    <button id="confirm_attn" class="btn btn-sm btn-primary" style="padding: 6px 10px !important;">Confirm Attn</button>
+                    <!-- <button id="confirm_attn" class="btn btn-sm btn-primary" style="padding: 6px 10px !important;">Confirm Attn</button> -->
                     <button id="manually_entry" class="btn btn-sm btn-primary" style="padding: 6px 10px !important;">Manual Attn</button>
 
+                    <?php if (false) { // Disabled Punch, Early Out, E.Present Approve ?>
                     <?php
                         $this->db->select("attendance_request.*, xin_employees.first_name, xin_employees.last_name");
                         $this->db->from('attendance_request');
@@ -326,6 +327,7 @@
                     </a>
 
                     <button onclick="extra_present_approval()" class="btn btn-sm btn-primary" style="padding: 6px 10px !important;">E.Present Approve</button>
+                    <?php } ?>
                 </div>
             </div>
 
@@ -336,50 +338,53 @@
                         <a class="nav-link " id="daily-tab" data-toggle="tab" href="#daily" role="tab" aria-controls="daily"
                             aria-selected="true">Daily</a>
                     </li>
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <a class="nav-link" id="monthly-tab" data-toggle="tab" href="#monthly" role="tab"
                             aria-controls="monthly" aria-selected="false">Monthly</a>
-                    </li>
+                    </li> -->
                     <li class="nav-item">
                         <a class="nav-link" id="continuously-tab" data-toggle="tab" href="#continuously" role="tab"
                             aria-controls="continuously" aria-selected="false">Continuously</a>
                     </li>
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <a class="nav-link" id="performance-tab" data-toggle="tab" href="#performance" role="tab"
                             aria-controls="performance" aria-selected="false">Performance</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" id="hrm-tab" data-toggle="tab" href="#hrm" role="tab"
                             aria-controls="hrm" aria-selected="false">Hrm</a>
-                    </li>
+                    </li> -->
                 </ul>
 
                 <!-- Tab panes Report button -->
                 <div class="tab-content" id="myTabContent">
 
                     <div class="tab-pane fade active in" id="daily" role="tabpanel" aria-labelledby="daily-tab">
-                        <button class="btn btn-sm sbtn" onclick="latecomment('latecomment')">Daily Late comment</button>
-                        <button class="btn btn-sm sbtn" onclick="daily_attn_summary(1)">attn Summary</button>
+                        <!-- <button class="btn btn-sm sbtn" onclick="latecomment('latecomment')">Daily Late comment</button>
+                        <button class="btn btn-sm sbtn" onclick="daily_attn_summary(1)">attn Summary</button> -->
                         <button class="btn btn-sm sbtn" onclick="daily_report('all')">All</button>
                         <button class="btn btn-sm sbtn" onclick="daily_report('Present')">Present</button>
                         <button class="btn btn-sm sbtn" onclick="daily_report('Absent')">Absent</button>
-                        <button class="btn btn-sm sbtn" onclick="daily_report('Present',1)">Late</button>
+                        <!-- <button class="btn btn-sm sbtn" onclick="daily_report('Present',1)">Late</button>
                         <button class="btn btn-sm sbtn" onclick="daily_report('Early Out')">Early Out</button>
                         <button class="btn btn-sm sbtn" onclick="lunch_report('Lunch in/out')">Lunch In/Out</button>
                         <button class="btn btn-sm sbtn" onclick="lunch_report('Lunch Late',1)">Lunch Late</button>
-                        <button class="btn btn-sm sbtn" onclick="movement_report('Movement')">Movement</button>
+                        <button class="btn btn-sm sbtn" onclick="movement_report('Movement')">Movement</button> -->
                         <button class="btn btn-sm sbtn" onclick="leavecal(1,[1,2,3,4])">Leave Applyed</button>
                     </div>
 
+                    <?php if (false) { // Disabled Monthly tab ?>
                     <div class="tab-pane fade" id="monthly" role="tabpanel" aria-labelledby="monthly-tab">
                         <button class="btn btn-sm sbtn" onclick="monthly_report()">Monthly Register Report</button>
                         <button class="btn btn-sm sbtn" onclick="leavecal(2,[1,4])">Leave Pending</button>
                         <button class="btn btn-sm sbtn" onclick="leavecal(2,[2])">Leave Approved</button>
                         <button class="btn btn-sm sbtn" onclick="leavecal(2,[3])">Leave Rejected</button>
                     </div>
+                    <?php } ?>
 
                     <div class="tab-pane fade" id="continuously" role="tabpanel" aria-labelledby="continuously-tab">
                         <button class="btn btn-sm sbtn" onclick="jobCard()">Job Card</button>
+                        <?php if (false) { // Disabled extra Continuously buttons ?>
                         <?php if ($session['role_id'] == 1) { ?>
                         <button class="btn btn-sm sbtn" onclick="manual_entry_list()">Manual Entry</button>
                         <?php } ?>
@@ -398,8 +403,10 @@
                         <button class="btn btn-sm sbtn" onclick="absent()">Absent</button>
                         <button class="btn btn-sm sbtn" onclick="overtime()">Overtime</button>
                         <button class="btn btn-sm sbtn" onclick="nda_report()">NDA Report</button>
+                        <?php } ?>
                     </div>
 
+                    <?php if (false) { // Disabled Performance & Hrm tabs ?>
                     <div class="tab-pane fade" id="performance" role="tabpanel" aria-labelledby="performance-tab">
                         <button class="btn btn-sm ddgd" onclick="latecountsummary()">Late Summary Report</button>
                         <button class="btn btn-sm sbtn" onclick="latecount(1)">Late</button>
@@ -434,6 +441,7 @@
                         <button class="btn btn-sm btn-success" style="padding: 6px 10px !important;" onclick="holyday_list()">Holidays</button>
                         <button class="btn btn-sm btn-primary" style="background:#0177bc; border-color:#0177bc; font-weight:700; padding: 6px 10px !important;" onclick="export_employee_lifecycle()"><i class="fa fa-file-excel-o"></i> Emp. Master Report</button>
                     </div>
+                    <?php } // End disabled Performance & Hrm tabs ?>
 
                     <style>
                         #myTabContent > .tab-pane.active {

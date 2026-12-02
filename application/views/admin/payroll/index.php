@@ -15,7 +15,8 @@
     <div class="box-body">
       <div class="row">
 
-        <div class="col-md-4">
+        <input type="hidden" name="report_type" id="report_type" value="1">
+        <!-- <div class="col-md-4">
           <div class="form-group">
             <label>Salary Report Type</label>
             <select class="form-control input-sm" name="report_type" id="report_type" onchange="get_salary_emp_list()">
@@ -23,28 +24,29 @@
               <option value="2">Hold Salary List</option>
             </select>
           </div>
-        </div>
+        </div> -->
 
-        <div class="col-md-4">
+        <input type="hidden" name="process_type" id="process_type" value="1">
+        <!-- <div class="col-md-4">
           <div class="form-group">
             <label>Process Type</label>
             <select class="form-control input-sm" name="process_type" id="process_type">
               <option value="">Select one</option>
               <option value="1">Only Salary Process</option>
               <option value="2">Salary with Lunch Process</option>
-              <!-- <option value="3">Final Process</option> -->
             </select>
           </div>
-        </div>
+        </div> -->
 
-        <div class="col-md-4">
+        <div class="col-md-5">
           <div class="form-group">
             <label>Select Month</label>
             <input onchange="get_salary_emp_list()" type="month" class="form-control input-sm" id="salary_month" name="salary_month">
           </div>
         </div>
 
-        <div class="col-md-4">
+        <input type="hidden" name="emp_type" id="emp_type" value="3">
+        <!-- <div class="col-md-4">
           <div class="form-group">
             <label>Emp Type</label>
               <select class="form-control" name="emp_type" id="emp_type" onchange="get_salary_emp_list()">
@@ -52,9 +54,9 @@
                 <option value="8">Remote</option>
               </select>
           </div>
-        </div>
+        </div> -->
 
-        <div class="col-md-6">
+        <div class="col-md-7">
           <div class="form-group">
             <label>Select Status</label>
             <div class="input-group input-group-sm">
@@ -144,9 +146,9 @@
   <div class="box <?php echo $get_animate;?>">
     <div class="box-header with-border" id="report_title">
       <h3 class="box-title" id="report"> Salary Report </h3>
-      <button onclick=modify_salary()  class="btn btn-sm btn-primary pull-right" style="padding: 6px 10px !important;">Modify Salary</button>
+      <!-- <button onclick=modify_salary()  class="btn btn-sm btn-primary pull-right" style="padding: 6px 10px !important;">Modify Salary</button> -->
       <a href="<?= base_url('admin/payroll/bank_salary_config') ?>" class="btn btn-sm btn-primary pull-right" style="padding: 6px 10px !important;margin: 0 9px;">Bank salary configuration</a>
-      <button id="hold_salary" class="btn btn-sm btn-primary pull-right" style="padding: 6px 10px !important;">Hold / Active Salary</button>
+      <!-- <button id="hold_salary" class="btn btn-sm btn-primary pull-right" style="padding: 6px 10px !important;">Hold / Active Salary</button> -->
     </div>
 
     <div class="box-body" id="emp_report">

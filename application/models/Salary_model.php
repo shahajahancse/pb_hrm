@@ -25,9 +25,9 @@ class Salary_model extends CI_Model {
             $doj             = $row->date_of_joining;
             $department_id   = $row->department_id;
             $designation_id  = $row->designation_id;
-            $salary          = $row->salary;
-            if ($salary < 1) {
-                $salary= $row->basic_salary;
+            $salary          = (float) $row->salary;
+            if ($salary < 1 && isset($row->basic_salary)) {
+                $salary = (float) $row->basic_salary;
             }
 
             $first_date  = date("Y-m-d", strtotime($process_month));
