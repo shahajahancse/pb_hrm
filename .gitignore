@@ -1,0 +1,23 @@
+application/cache/
+
+#codeigniter 3
+application/logs/
+application/config/database.php
+application/config/config.php
+!application/logs/index.html
+!application/logs/.htaccess
+/vendor/
+uploads/
+attn_data/
+smarthrm_app
+*.bak
+*.BAK
+.kilo
+*.sql
+scratch/
+db/
+import/
+.env
+application/config/service-account.json
+application/config/jwt.php
+application/config/email.php
