@@ -2425,16 +2425,6 @@ class Employees extends MY_Controller
 				$Return['error'] = 'Proxi id is required';
 			}
 
-			// Check for email restriction
-			$allowed_domain = '@mysoftheaven.com';
-			// check if email ends with @mysoftheaven.com
-			if (substr($this->input->post('email'), -strlen($allowed_domain)) !== $allowed_domain) {
-				$Return['error'] = 'Invalid email domain. Email must end with @mysoftheaven.com';
-				$Return['csrf_hash'] = $this->security->get_csrf_hash();
-				$this->output($Return);
-			}
-
-
 			if ($Return['error'] != '') {
 				$this->output($Return);
 			}
@@ -2757,15 +2747,6 @@ class Employees extends MY_Controller
 				$Return['error'] = $this->lang->line('xin_hr_letter_error');
 			}
 			if ($Return['error'] != '') {
-				$this->output($Return);
-			}
-
-			// Check for email restriction
-			$allowed_domain = '@mysoftheaven.com';
-			// check if email ends with @mysoftheaven.com
-			if (substr($this->input->post('email'), -strlen($allowed_domain)) !== $allowed_domain) {
-				$Return['error'] = 'Invalid email domain. Email must end with @mysoftheaven.com';
-				$Return['csrf_hash'] = $this->security->get_csrf_hash();
 				$this->output($Return);
 			}
 

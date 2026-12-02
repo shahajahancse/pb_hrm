@@ -11,7 +11,9 @@
     <div class="col-lg-3 col-md-3">
       <div class="card">
           <div class="card-blocks">
-        <div class="list-group"> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item active" href="#system" data-setting="3" data-profile-block="system" data-toggle="tab" aria-expanded="true" id="setting_3"> <i class="fa fa-tv"></i> <?php echo $this->lang->line('xin_system');?> </a> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#general" data-setting="1" data-profile-block="general" data-toggle="tab" aria-expanded="true" id="setting_1"> <i class="fa fa-user"></i> <?php echo $this->lang->line('xin_general');?> </a> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#role" data-profile="4" data-profile-block="role" data-toggle="tab" aria-expanded="true" id="setting_4"> <i class="fa fa-unlock-alt"></i> <?php echo $this->lang->line('xin_employee_role');?> </a> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#payroll" data-profile="6" data-profile-block="payroll" data-toggle="tab" aria-expanded="true" id="setting_6"> <i class="fa fa-money"></i> <?php echo $this->lang->line('left_payroll');?> </a>
+        <div class="list-group"> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item active" href="#system" data-setting="3" data-profile-block="system" data-toggle="tab" aria-expanded="true" id="setting_3"> <i class="fa fa-tv"></i> <?php echo $this->lang->line('xin_system');?> </a> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#general" data-setting="1" data-profile-block="general" data-toggle="tab" aria-expanded="true" id="setting_1"> <i class="fa fa-user"></i> <?php echo $this->lang->line('xin_general');?> </a> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#role" data-profile="4" data-profile-block="role" data-toggle="tab" aria-expanded="true" id="setting_4"> <i class="fa fa-unlock-alt"></i> <?php echo $this->lang->line('xin_employee_role');?> </a>
+          <?php if (false) { // Disabled unused Settings tabs: Payroll, Recruitment, Email Notifications, Files Manager, Performance ?>
+          <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#payroll" data-profile="6" data-profile-block="payroll" data-toggle="tab" aria-expanded="true" id="setting_6"> <i class="fa fa-money"></i> <?php echo $this->lang->line('left_payroll');?> </a>
           <?php if($system[0]->module_orgchart=='true'){?>
           <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#job" data-profile="7" data-profile-block="job" data-toggle="tab" aria-expanded="true" id="setting_7"> <i class="fa fa-newspaper-o"></i> <?php echo $this->lang->line('left_recruitment');?> </a>
           <?php }?>
@@ -20,6 +22,7 @@
           <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#file_manager" data-setting="9" data-profile-block="file_manager" data-toggle="tab" aria-expanded="true"> <i class="fa fa-file"></i> <?php echo $this->lang->line('xin_files_manager');?> </a>
           <?php }?>
           <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#performance" data-setting="10" data-profile-block="performance" data-toggle="tab" aria-expanded="true"> <i class="fa fa-cube"></i> <?php echo $this->lang->line('left_performance');?> </a>
+          <?php } ?>
         </div>
       </div>
     </div>
@@ -143,20 +146,17 @@
                   <input type="hidden" name="notification_position" value="Bottom Left">
                   <input type="hidden" name="enable_registration" value="no">
                   <input type="hidden" name="login_with" value="username">
+                  <input type="hidden" name="employee_login_id" value="<?php echo htmlspecialchars((string)$employee_login_id, ENT_QUOTES, 'UTF-8'); ?>">
+                  <input type="hidden" name="system_ip_address" value="<?php echo htmlspecialchars((string)$system_ip_address, ENT_QUOTES, 'UTF-8'); ?>">
+                  <input type="hidden" name="enable_page_rendered" value="<?php echo ($enable_page_rendered == 'yes') ? 'yes' : 'no'; ?>">
+                  <input type="hidden" name="is_ssl_available" value="<?php echo ($is_ssl_available == 'yes') ? 'yes' : 'no'; ?>">
+                  <input type="hidden" name="statutory_fixed" value="<?php echo ($statutory_fixed == 'yes') ? 'yes' : 'no'; ?>">
+                  <input type="hidden" name="default_language" value="<?php echo htmlspecialchars((string)$default_language, ENT_QUOTES, 'UTF-8'); ?>">
+                  <input type="hidden" name="google_maps_api_key" value="<?php echo htmlspecialchars((string)$google_maps_api_key, ENT_QUOTES, 'UTF-8'); ?>">
                   <select class="form-control" name="currency_position" data-plugin="select_hrm" data-placeholder="<?php echo $this->lang->line('xin_currency_position');?>">
                     <option value=""><?php echo $this->lang->line('xin_select_one');?></option>
                     <option value="Prefix" <?php if($currency_position=='Prefix'){?> selected <?php }?>><?php echo $this->lang->line('xin_prefix');?></option>
                     <option value="Suffix" <?php if($currency_position=='Suffix'){?> selected <?php }?>><?php echo $this->lang->line('xin_suffix');?></option>
-                  </select>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label for="phone"><?php echo $this->lang->line('xin_login_employee');?></label>
-                  <select class="form-control" name="employee_login_id" data-plugin="select_hrm" data-placeholder="<?php echo $this->lang->line('xin_login_employee');?>">
-                    <option value=""><?php echo $this->lang->line('xin_select_one');?></option>
-                    <option value="username" <?php if($employee_login_id=='username'){?> selected <?php }?>><?php echo $this->lang->line('xin_login_employee_with_username');?></option>
-                    <option value="email" <?php if($employee_login_id=='email'){?> selected <?php }?>><?php echo $this->lang->line('xin_login_employee_with_email');?></option>
                   </select>
                 </div>
               </div>
@@ -172,14 +172,6 @@
                   </select>
                 </div>
               </div>
-            </div>
-            <div class="row">
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label for="footer_text"><?php echo $this->lang->line('xin_footer_text');?></label>
-                  <input class="form-control" placeholder="<?php echo $this->lang->line('xin_footer_text');?>" name="footer_text" type="text" value="<?php echo $footer_text;?>">
-                </div>
-              </div>
               <div class="col-md-4">
                 <div class="form-group">
                   <label for="phone"><?php echo $this->lang->line('xin_setting_timezone');?></label>
@@ -191,17 +183,14 @@
                   </select>
                 </div>
               </div>
-              <div class="col-md-4">
-                <div class="form-group">
-                  <?php if($system_ip_address==''): $ipAddress = $this->input->ip_address(); else: $ipAddress = $system_ip_address; endif;?>
-                  <label for="footer_text"><?php echo $this->lang->line('xin_setting_sys_ip_address');?>
-                    <button type="button" class="btn icon-btn btn-xs btn-default itheme-btn borderless" data-toggle="popover" data-placement="top" data-content="<?php echo $this->lang->line('xin_setting_sys_ip_address_details');?>" data-trigger="hover" data-original-title="<?php echo $this->lang->line('xin_setting_sys_ip_address');?>"> <span class="fa fa-question-circle"></span></button>
-                  </label>
-                  <input class="form-control" placeholder="<?php echo $this->lang->line('xin_setting_sys_ip_address');?>" name="system_ip_address" type="text" value="<?php echo $ipAddress;?>">
-                </div>
-              </div>
             </div>
             <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="footer_text"><?php echo $this->lang->line('xin_footer_text');?></label>
+                  <input class="form-control" placeholder="<?php echo $this->lang->line('xin_footer_text');?>" name="footer_text" type="text" value="<?php echo $footer_text;?>">
+                </div>
+              </div>
               <div class="col-md-4">
                 <div class="form-group">
                   <label for="footer_text"><?php echo $this->lang->line('xin_enable_auth_bg_imgs');?>
@@ -217,57 +206,6 @@
                   <div class="pull-xs-left m-r-1">
                     <input type="checkbox" id="enable_current_year" name="enable_current_year" class="js-switch switch" data-group-cls="btn-group-sm"  data-color="#3e70c9" data-secondary-color="#ddd" <?php if($enable_current_year=='yes'):?> checked="checked" <?php endif;?> value="yes" />
                   </div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label for="contact_role"><?php echo $this->lang->line('xin_enable_codeigniter_on_footer');?> <small>(footer)</small></label>
-                  <br>
-                  <div class="pull-xs-left m-r-1">
-                     <input type="checkbox" id="enable_page_rendered" name="enable_page_rendered" class="js-switch switch" data-group-cls="btn-group-sm"  data-color="#3e70c9" data-secondary-color="#ddd" <?php if($enable_page_rendered=='yes'):?> checked="checked" <?php endif;?> value="yes" />          </div>
-                </div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-4">
-                <div class="form-group">
-                <label for="footer_text"><?php echo $this->lang->line('xin_enable_geolocation_ssl');?>
-                    <button type="button" class="btn icon-btn btn-xs btn-default itheme-btn borderless" data-toggle="popover" data-placement="top" data-content="<?php echo $this->lang->line('xin_enable_geolocation_ssl_details');?>" data-trigger="hover" data-original-title="<?php echo $this->lang->line('xin_enable_geolocation_ssl');?>"><span class="fa fa-question-circle"></span></button>
-                  </label>
-                  <br>
-                  <div class="pull-xs-left m-r-1">
-                    <input type="checkbox" name="is_ssl_available" id="is_ssl_available" class="js-switch switch" data-group-cls="btn-group-sm"  data-color="#3e70c9" data-secondary-color="#ddd" <?php if($is_ssl_available=='yes'):?> checked="checked" <?php endif;?> value="yes" />
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label for="contact_role"><?php echo $this->lang->line('xin_payroll_statutory_fixed');?></label>
-                  <br>
-                  <div class="pull-xs-left m-r-1">
-                     <input type="checkbox" id="statutory_fixed" name="statutory_fixed" class="js-switch switch" data-group-cls="btn-group-sm"  data-color="#3e70c9" data-secondary-color="#ddd" <?php if($statutory_fixed=='yes'):?> checked="checked" <?php endif;?> value="yes" />          </div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="form-group">
-                	<?php $languages = $this->Xin_model->all_languages();?>
-                  <label for="default_language"><?php echo $this->lang->line('xin_hrsale_default_language');?></label>
-                  <select class="form-control" name="default_language" data-plugin="select_hrm" data-placeholder="<?php echo $this->lang->line('xin_hrsale_default_language');?>">
-                    <?php foreach($languages as $lang):?>
-                    <option value="<?php echo $lang->language_code;?>" <?php if($lang->language_code==$default_language):?> selected="selected"<?php endif;?>><?php echo $lang->language_name;?></option>
-                    <?php endforeach;?>
-                  </select>
-                </div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                <div class="form-group">
-                  <label for="footer_text"><?php echo $this->lang->line('xin_setting_google_maps_api_key');?>
-                    <button type="button" class="btn icon-btn btn-xs btn-default itheme-btn borderless" data-toggle="popover" data-placement="top" data-content="<?php echo $this->lang->line('xin_setting_google_maps_api_key_details');?>" data-trigger="hover" data-original-title="<?php echo $this->lang->line('xin_setting_google_maps_api_key');?>"><span class="fa fa-question-circle"></span></button>
-                  </label>
-                  <br />
-                  <textarea class="form-control" name="google_maps_api_key" id="google_maps_api_key" rows="1"><?php echo $google_maps_api_key;?></textarea>
                 </div>
               </div>
             </div>

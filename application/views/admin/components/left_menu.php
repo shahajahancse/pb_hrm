@@ -658,9 +658,11 @@ if ($theme[0]->sub_menu_icons != '') {
                 <li class="<?php if (!empty($arr_mod['off_active'])) echo $arr_mod['off_active']; ?>">
                   <a href="<?php echo site_url('admin/timesheet/off_day'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Weekend</a>
                 </li>
+                <?php if (false) { // Disabled Long Day absent penalty setting ?>
                 <li class="<?php if (!empty($arr_mod['long_ab_active'])) echo $arr_mod['long_ab_active']; ?>">
                   <a href="<?php echo site_url('admin/timesheet/long_day_absent_setting'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Long Day</a>
                 </li>
+                <?php } ?>
                 <li class="<?php if (!empty($arr_mod['sch_active'])) echo $arr_mod['sch_active']; ?>">
                   <a href="<?php echo site_url('admin/schedules/index'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Schedule</a>
                 </li>
