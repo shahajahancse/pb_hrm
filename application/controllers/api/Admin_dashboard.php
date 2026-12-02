@@ -23,7 +23,7 @@ class Admin_dashboard extends API_Controller
         if ($user_info['status'] == true) {
             $role_id = $user_info['user_info']->user_role_id;
             // Allow Admin (1), HR (2), or Managers (4)
-            if (!in_array($role_id, [1, 2, 4])) {
+            if (!in_array($role_id, [1, 2])) {
                 $this->api_return(['status' => false, 'message' => 'Unauthorized Access'], 403);
                 return;
             }

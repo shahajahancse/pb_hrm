@@ -414,7 +414,7 @@
                         <span class="label" style="font-size: 12px !important; background: #fb0202 !important">nt</span>
                     </a>
                 </li>
-                <?php $fcount = 0; if(in_array($user[0]->user_role_id, array(1,2,4))) {
+                <?php $fcount = 0; if(in_array($user[0]->user_role_id, array(1,2))) {
                     $manualapp = 0;
                     $leaveapp = $this->Xin_model->get_notify_leave_applications();
                     $start_date = date('Y-m-d', strtotime('-4 month', strtotime(date("Y-m-01"))));
@@ -460,7 +460,7 @@
                     }
                 </style>
 
-                <?php if (in_array($user[0]->user_role_id, array(1,2,3,4))) { ?>
+                <?php if (in_array($user[0]->user_role_id, array(1,2,3))) { ?>
                 <li class="dropdown messages-menu">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true"
                         title="<?php echo $this->lang->line('header_notifications');?>">

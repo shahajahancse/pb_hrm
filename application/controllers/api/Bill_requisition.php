@@ -376,7 +376,7 @@ class Bill_requisition extends API_Controller
             $id = $this->input->post('bill_id');
             $status = $this->input->post('status');
             $hr_remarks = $this->input->post('hr_remarks');
-            if (!in_array($user_info->user_role_id, [1, 2, 4, 7])) {
+            if (!in_array($user_info->user_role_id, [1, 2])) {
                 $this->api_return([
                     'status' => false,
                     'message' => 'Sorry, You can not access this api',
@@ -422,10 +422,10 @@ class Bill_requisition extends API_Controller
                 exit();
             }
 
-            if ($user_info->user_role_id == 4) {
+            if ($user_info->user_role_id == 2) {
                 $data['hr_remarks'] = $this->input->post('hr_remarks');
             }
-            if (in_array($user_info->user_role_id, [1, 2, 7])) {
+            if (in_array($user_info->user_role_id, [1, 2])) {
                 $data['admin_remarks'] = $this->input->post('hr_remarks');
             }
 

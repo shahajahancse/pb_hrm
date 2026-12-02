@@ -184,10 +184,6 @@ class inventory_model extends CI_Model
 		')->from('products_purches_details as p')
 		->join('xin_employees as emp', 'emp.user_id = p.user_id', 'left');
 		$this->db->order_by('p.id', 'desc');
-		if($role_id == 4){
-			$this->db->where('p.user_id',$id);
-			return	$this->db->get()->result();
-		}
 		if($role_id == 1 || $role_id == 2) {
 			return	$this->db->get()->result();
 		}

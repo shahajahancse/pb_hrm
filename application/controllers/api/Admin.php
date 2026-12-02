@@ -752,8 +752,6 @@ class Admin extends API_Controller
                         }
                     } elseif ($session['role_id'] == 1) {
                         $status = 2;
-                    } elseif ($session['role_id'] == 4) {
-                        $status = 5;
                     } else {
                         $this->api_return([
                             'status' => false,
@@ -3053,7 +3051,7 @@ class Admin extends API_Controller
 
         if ($user_info['status'] == true) {
             $role_id = $user_info['user_info']->user_role_id;
-            if (!in_array($role_id, [1, 2, 4])) {
+            if (!in_array($role_id, [1, 2])) {
                 $this->api_return(['status' => false, 'message' => 'Unauthorized Access'], 403);
                 return;
             }

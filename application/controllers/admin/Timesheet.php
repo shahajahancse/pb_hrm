@@ -4203,7 +4203,7 @@ class Timesheet extends MY_Controller
 			} else {
 				$edit = '';
 			}
-			if (in_array('285', $role_resources_ids) || in_array($role_id, array(1, 2, 4))) { // delete
+			if (in_array('285', $role_resources_ids) || in_array($role_id, array(1, 2))) { // delete
 				$delete = '<span data-toggle="tooltip" data-placement="top" title="' . $this->lang->line('xin_delete') . '"><button type="button" class="btn icon-btn btn-xs btn-danger waves-effect waves-light delete" data-toggle="modal" data-target=".delete-modal" data-record-id="' . $r->holiday_id . '"><span class="fa fa-trash"></span></button></span>';
 			} else {
 				$delete = '';
@@ -4262,7 +4262,7 @@ class Timesheet extends MY_Controller
 
 		foreach ($holidays->result() as $r) {
 			$sdate = $this->Xin_model->set_date_format($r->start_date);
-			if (in_array('285', $role_resources_ids) || in_array($role_id, array(1, 2, 4))) { // delete
+			if (in_array('285', $role_resources_ids) || in_array($role_id, array(1, 2))) { // delete
 				$delete = '<span data-toggle="tooltip" data-placement="top" title="' . $this->lang->line('xin_delete') . '"><button type="button" class="btn icon-btn btn-xs btn-danger waves-effect waves-light delete" data-toggle="modal" data-target=".delete-modal" data-record-id="' . $r->id . '"><span class="fa fa-trash"></span></button></span>';
 			} else {
 				$delete = '';
@@ -4310,7 +4310,7 @@ class Timesheet extends MY_Controller
 
 		foreach ($holidays->result() as $r) {
 			$sdate = $this->Xin_model->set_date_format($r->created_at);
-			if (in_array('285', $role_resources_ids) || in_array($role_id, array(1, 2, 4))) { // delete
+			if (in_array('285', $role_resources_ids) || in_array($role_id, array(1, 2))) { // delete
 				$delete = '<span data-toggle="tooltip" data-placement="top" title="' . $this->lang->line('xin_delete') . '"><button type="button" class="btn icon-btn btn-xs btn-danger waves-effect waves-light delete" data-toggle="modal" data-target=".delete-modal" data-record-id="' . $r->id . '"><span class="fa fa-trash"></span></button></span>';
 			} else {
 				$delete = '';

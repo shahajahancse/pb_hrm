@@ -25,7 +25,7 @@ class Dynamic_dashboard extends MY_Controller
         $data['path_url'] = 'dynamic_dashboard';
 
         $role_id = $this->session->userdata('username')['role_id'];
-        if (!in_array($role_id, [1, 2, 4])) { // Admin, HR, Manager
+        if (!in_array($role_id, [1, 2])) { // Super Admin, HR Admin
             redirect('admin/dashboard');
         }
 

@@ -25,7 +25,7 @@ class New_movement_admin extends API_Controller
 
         // Allow Admin (1), HR (4), or potentially Managers (2)
         $role_id = $user_info['user_info']->user_role_id;
-        if ($user_info['status'] == true && in_array($role_id, [1, 2, 4])) {
+        if ($user_info['status'] == true && in_array($role_id, [1, 2])) {
 
             $start_date = $this->input->post('start_date') ? date('Y-m-d', strtotime($this->input->post('start_date'))) : date('Y-m-d');
             $end_date = $this->input->post('end_date') ? date('Y-m-d', strtotime($this->input->post('end_date'))) : date('Y-m-d');
@@ -227,7 +227,7 @@ class New_movement_admin extends API_Controller
 
         if ($user_info['status'] == true) {
             $role_id = $user_info['user_info']->user_role_id;
-            if (!in_array($role_id, [1, 2, 4])) {
+            if (!in_array($role_id, [1, 2])) {
                 $this->api_return(['status' => false, 'message' => 'Unauthorized Access'], 403);
                 return;
             }
@@ -281,7 +281,7 @@ class New_movement_admin extends API_Controller
 
         if ($user_info['status'] == true) {
             $role_id = $user_info['user_info']->user_role_id;
-            if (!in_array($role_id, [1, 2, 4])) {
+            if (!in_array($role_id, [1, 2])) {
                 $this->api_return(['status' => false, 'message' => 'Unauthorized Access'], 403);
                 return;
             }
@@ -470,11 +470,9 @@ class New_movement_admin extends API_Controller
 
             // Permission Logic (Mirroring Web Controller)
             $allowed = false;
-            if ($role_id == 4 && in_array($status, ['hr_approved', 'handed_over', 'rejected'])) {
+            if (in_array($role_id, [1, 2])) {
+                // Super Admin / HR Admin can do anything including final approval
                 $allowed = true;
-            } elseif (in_array($role_id, [1, 2])) {
-                // Admin/HR can do anything basically, including final approval
-                $allowed = true; // Admin Power
             }
 
             if ($allowed) {
@@ -501,7 +499,7 @@ class New_movement_admin extends API_Controller
         }
 
         $role_id = $user_info['user_info']->user_role_id;
-        if (!in_array($role_id, [1, 2, 4])) {
+        if (!in_array($role_id, [1, 2])) {
             return $this->api_return(['status' => false, 'message' => 'Permission Denied'], 403);
         }
 

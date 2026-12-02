@@ -73,7 +73,7 @@ class Inventory extends MY_Controller
 		$session = $this->session->userdata('username');
 		$data['title'] = 'Requisition | ' . $this->Xin_model->site_title();
 		$data['breadcrumbs'] = 'Requisition';
-		if ($session['role_id'] == 1 || $session['role_id'] == 2 || $session['role_id'] == 4) {
+		if ($session['role_id'] == 1 || $session['role_id'] == 2) {
 			$data['products'] = $this->Inventory_model->purchase_products($session['user_id'], $session['role_id']);
 		}
 		$data['user_role_id'] = $session['role_id'];
@@ -199,11 +199,7 @@ class Inventory extends MY_Controller
 			redirect('admin/');
 		}
 
-		if ($session['role_id'] == 4) {
-			$status = array(1, 5);
-		} elseif ($session['role_id'] == 2) {
-			$status = array(1, 5);
-		} elseif ($session['role_id'] == 1) {
+		if ($session['role_id'] == 1 || $session['role_id'] == 2) {
 			$status = array(1, 5);
 		} else {
 			$status = array(1);
@@ -239,8 +235,6 @@ class Inventory extends MY_Controller
 			}
 		} elseif ($session['role_id'] == 1) {
 			$status = 2;
-		} elseif ($session['role_id'] == 4) {
-			$status = 5;
 		} else {
 			redirect('admin/');
 		}

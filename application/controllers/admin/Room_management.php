@@ -290,7 +290,7 @@ class Room_management extends MY_Controller {
     }
 
     private function is_admin_or_hr($role_id) {
-        return in_array($role_id, [1, 2, 4]); // Admin, HR roles
+        return in_array($role_id, [1, 2]); // Super Admin, HR Admin
     }
 }
 ?>

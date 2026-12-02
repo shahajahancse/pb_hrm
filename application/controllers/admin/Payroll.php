@@ -3603,13 +3603,7 @@ class Payroll extends MY_Controller
 		if ($data['session']['role_id'] == 3) {
 			$this->db->where('a.emp_id', $data['session']['user_id']);
 		} else {
-			if ($data['session']['role_id'] == 4) {
-				$this->db->group_start();
-				$this->db->where('a.status !=', 1);
-				$this->db->group_end();
-			} else {
-				$this->db->where('a.status !=', 1);
-			}
+			$this->db->where('a.status !=', 1);
 		}
 
 		$this->db->group_by('IF(a.group_id IS NULL OR a.group_id = "", a.id, a.group_id)', FALSE);
@@ -3695,7 +3689,7 @@ class Payroll extends MY_Controller
 			if ($is_draft != 1) {
 				if ($session['role_id'] == 3) {
 					$status = 2; // Pending HR
-				} else if ($session['role_id'] == 4 || $session['role_id'] == 2) {
+				} else if ($session['role_id'] == 2) {
 					$status = 3; // Forwarded to Admin
 				} else {
 					$status = 4; // Approved (Admin direct add)
@@ -3744,8 +3738,8 @@ class Payroll extends MY_Controller
 	public function submit_advanced_salary($group_id)
 	{
 		$session = $this->session->userdata('username');
-		$status = (in_array($session['role_id'], [2, 4])) ? 3 : 2;
-		$msg = (in_array($session['role_id'], [2, 4])) ? 'Request Forwarded to Admin' : 'Request Submitted to Accounts';
+		$status = ($session['role_id'] == 2) ? 3 : 2;
+		$msg = ($session['role_id'] == 2) ? 'Request Forwarded to Admin' : 'Request Submitted to Accounts';
 
 		$this->db->where('group_id', $group_id)->update('xin_advance_salaries', ['status' => $status]);
 		$this->session->set_flashdata('delete', $msg);

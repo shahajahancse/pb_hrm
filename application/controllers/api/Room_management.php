@@ -329,7 +329,7 @@ class Room_management extends API_Controller
 
         // Role Check (Admin/HR only)
         $role_id = $user_info['user_info']->user_role_id;
-        if (!in_array($role_id, [1, 2, 4])) { // 1=SupAdmin, 2=Admin, 4=HR
+        if (!in_array($role_id, [1, 2])) { // 1=Super Admin, 2=HR Admin
             $this->api_return(['status' => false, 'message' => 'Permission Denied'], 403);
             return;
         }
@@ -361,7 +361,7 @@ class Room_management extends API_Controller
 
         // Role Check
         $role_id = $user_info['user_info']->user_role_id;
-        if (!in_array($role_id, [1, 2, 4])) {
+        if (!in_array($role_id, [1, 2])) {
             $this->api_return(['status' => false, 'message' => 'Permission Denied'], 403);
             return;
         }
@@ -421,7 +421,7 @@ class Room_management extends API_Controller
 
         // Role Check
         $role_id = $user_info['user_info']->user_role_id;
-        if (!in_array($role_id, [1, 2, 4])) {
+        if (!in_array($role_id, [1, 2])) {
             $this->api_return(['status' => false, 'message' => 'Permission Denied'], 403);
             return;
         }

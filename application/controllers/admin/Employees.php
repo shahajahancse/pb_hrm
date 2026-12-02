@@ -224,7 +224,7 @@ class Employees extends MY_Controller
 			);
 			$employee = $this->Employees_model->get_advance_filtered_employees($filters);
 		} else {
-			if ($user_info[0]->user_role_id == 1 || $user_info[0]->user_role_id == 2 || $user_info[0]->user_role_id == 4) {
+			if ($user_info[0]->user_role_id == 1 || $user_info[0]->user_role_id == 2) {
 				$employee = $this->Employees_model->get_all_employees();
 			} else {
 				if (in_array('372', $role_resources_ids)) {
@@ -313,7 +313,7 @@ class Employees extends MY_Controller
 				$del_opt = '';
 			}
 
-			if ($user_info[0]->user_role_id == 1 || $user_info[0]->user_role_id == 4) {
+			if ($user_info[0]->user_role_id == 1 || $user_info[0]->user_role_id == 2) {
 				if ($r->status == 1 || $r->status == 4) {
 					$lr_opt = '<hr><span onclick="left_resign(' . $r->user_id . ')" data-toggle="tooltip" title="Left/Resign">
 									<button type="button" class="btn btn-xs btn-info"><span class="fa fa-arrow-circle-right"></span></button>

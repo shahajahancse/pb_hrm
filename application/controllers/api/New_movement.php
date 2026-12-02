@@ -1148,9 +1148,9 @@ class New_movement extends API_Controller
             $status = $this->input->post('status'); // approved, hr_approved, handed_over
 
             $allowed = false;
-            if ($role_id == 4 && in_array($status, ['hr_approved', 'handed_over'])) {
+            if ($role_id == 2 && in_array($status, ['approved', 'hr_approved', 'handed_over'])) {
                 $allowed = true;
-            } elseif (($role_id == 1 || $role_id == 2) && $status == 'approved') {
+            } elseif ($role_id == 1 && $status == 'approved') {
                 $allowed = true;
             }
 
@@ -1174,8 +1174,8 @@ class New_movement extends API_Controller
 
         if ($user_info['status'] == true) {
             $role_id = $user_info['user_info']->user_role_id;
-            // Allow Admin (1), HR (2), maybe Manager (4)?
-            if ($role_id == 1 || $role_id == 2 || $role_id == 4) {
+            // Allow Super Admin (1), HR Admin (2)
+            if ($role_id == 1 || $role_id == 2) {
                 $data = $this->New_movement_model->get_all_active_movements();
                 $this->api_return(['status' => true, 'data' => $data], 200);
             } else {

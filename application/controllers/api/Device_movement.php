@@ -83,7 +83,7 @@ class Device_movement extends API_Controller
             $user_data = $user_info['user_info'];
             $user_id   = $user_data->user_id;
             $role_id   = isset($user_data->user_role_id) ? (int)$user_data->user_role_id : 0;
-            $is_admin  = in_array($role_id, [1, 2, 4]);
+            $is_admin = in_array($role_id, [1, 2]);
 
             $has_actor = $this->db->field_exists('actor_id', 'move_list');
             $has_hr_remark = $this->db->field_exists('hr_remark', 'move_list');
@@ -270,7 +270,7 @@ class Device_movement extends API_Controller
             $user_data = $user_info['user_info'];
             $logged_user_id = $user_data->user_id;
             $role_id = isset($user_data->user_role_id) ? (int)$user_data->user_role_id : 0;
-            $is_admin = in_array($role_id, [1, 2, 4]);
+            $is_admin = in_array($role_id, [1, 2]);
 
             $device_ids = $this->input->post('device_id');
             if (is_array($device_ids)) {
@@ -349,7 +349,7 @@ class Device_movement extends API_Controller
             $user_data = $user_info['user_info'];
             $logged_user_id = $user_data->user_id;
             $role_id = isset($user_data->user_role_id) ? (int)$user_data->user_role_id : 0;
-            $is_admin = in_array($role_id, [1, 2, 4]);
+            $is_admin = in_array($role_id, [1, 2]);
 
             $id = $this->input->post('id');
             if (empty($id)) {
@@ -462,7 +462,7 @@ class Device_movement extends API_Controller
             $user_data = $user_info['user_info'];
             $logged_user_id = $user_data->user_id;
             $role_id = isset($user_data->user_role_id) ? (int)$user_data->user_role_id : 0;
-            $is_admin = in_array($role_id, [1, 2, 4]);
+            $is_admin = in_array($role_id, [1, 2]);
 
             if (!$is_admin) {
                 $this->api_return([
@@ -540,7 +540,7 @@ class Device_movement extends API_Controller
             $user_data = $user_info['user_info'];
             $logged_user_id = $user_data->user_id;
             $role_id = isset($user_data->user_role_id) ? (int)$user_data->user_role_id : 0;
-            $is_admin = in_array($role_id, [1, 2, 4]);
+            $is_admin = in_array($role_id, [1, 2]);
 
             if (!$is_admin) {
                 $this->api_return([

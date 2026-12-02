@@ -883,7 +883,7 @@ if (!function_exists('send_firebase_notification_to_managment')) {
 		$CI =& get_instance();
 		$CI->db->select('user_id,device_id');
 		$CI->db->from('xin_employees');
-		$CI->db->where_in('user_role_id', [1, 2, 4]);
+		$CI->db->where_in('user_role_id', [1, 2]);
 		$query = $CI->db->get();
 		$responses = [];
 		if ($query->num_rows() > 0) {

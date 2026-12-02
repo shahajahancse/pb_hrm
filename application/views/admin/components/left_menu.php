@@ -172,21 +172,17 @@ if ($theme[0]->sub_menu_icons != '') {
   $pur_approved_count = 0;
   $pur_total_count = 0;
   if ($this->db->table_exists('products_purches_details')) {
-    if ($user_info[0]->user_role_id != 4) {
-      $p_pend = $this->db->select('COUNT(id) as id')->where('status', 1)->get('products_purches_details')->row();
-      $pur_pending_count = ($p_pend && isset($p_pend->id)) ? (int)$p_pend->id : 0;
+    $p_pend = $this->db->select('COUNT(id) as id')->where('status', 1)->get('products_purches_details')->row();
+    $pur_pending_count = ($p_pend && isset($p_pend->id)) ? (int)$p_pend->id : 0;
 
-      $p_appr = $this->db->select('COUNT(id) as id')->where('status', 2)->get('products_purches_details')->row();
-      $pur_approved_count = ($p_appr && isset($p_appr->id)) ? (int)$p_appr->id : 0;
+    $p_appr = $this->db->select('COUNT(id) as id')->where('status', 2)->get('products_purches_details')->row();
+    $pur_approved_count = ($p_appr && isset($p_appr->id)) ? (int)$p_appr->id : 0;
 
-      $pur_total_count = $pur_pending_count + $pur_approved_count;
-    }
+    $pur_total_count = $pur_pending_count + $pur_approved_count;
   }
 
   if ($user_info[0]->user_role_id == 3) {
     $store_total_count = 0;
-  } elseif ($user_info[0]->user_role_id == 4) {
-    $store_total_count = $req_total_count;
   } else {
     $store_total_count = $req_total_count + $pur_total_count;
   }
