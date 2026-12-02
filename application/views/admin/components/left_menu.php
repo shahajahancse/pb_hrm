@@ -215,6 +215,15 @@ if ($theme[0]->sub_menu_icons != '') {
           <li class="<?php if (!empty($arr_mod['attnd_active'])) echo $arr_mod['attnd_active']; ?>">
             <a href="<?php echo site_url('admin/attendance/employee_attendance'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Attendance</a>
           </li>
+          <li class="<?php if (!empty($arr_mod['emp_leave'])) echo $arr_mod['emp_leave']; ?>">
+            <a href="<?php echo site_url('admin/leave/emp_leave'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Leave</a>
+          </li>
+          <?php if ($user_info[0]->is_emp_lead == 2) { ?>
+            <li class="sidenav-link <?php if (!empty($arr_mod['emp_applied_leave']))
+              echo $arr_mod['emp_applied_leave']; ?>"> <a href="<?php echo site_url("admin/leave/emp_applied_leave"); ?>"><i class="fa <?php echo $submenuicon; ?>"></i>Applied Leave</a></li>
+          <?php } ?>
+
+          <?php if (false) { // Disabled unused Employee HR items ?>
           <?php 
             $date = date('Y-m-d');
             $eo_count = 0;
@@ -232,13 +241,6 @@ if ($theme[0]->sub_menu_icons != '') {
           <li class="<?php if (!empty($arr_mod['emp_move_new'])) echo $arr_mod['emp_move_new']; ?>">
             <a href="<?php echo site_url('new_movement/emp_dashboard'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Movement</a>
           </li>
-          <li class="<?php if (!empty($arr_mod['emp_leave'])) echo $arr_mod['emp_leave']; ?>">
-            <a href="<?php echo site_url('admin/leave/emp_leave'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Leave</a>
-          </li>
-          <?php if ($user_info[0]->is_emp_lead == 2) { ?>
-            <li class="sidenav-link <?php if (!empty($arr_mod['emp_applied_leave']))
-              echo $arr_mod['emp_applied_leave']; ?>"> <a href="<?php echo site_url("admin/leave/emp_applied_leave"); ?>"><i class="fa <?php echo $submenuicon; ?>"></i>Applied Leave</a></li>
-          <?php } ?>
 
           <li class="<?php if (!empty($arr_mod['bill_requisition'])) echo $arr_mod['bill_requisition']; ?>">
             <a href="<?php echo site_url('admin/timesheet/bill_requisition'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Bill Requisition</a>
@@ -253,6 +255,7 @@ if ($theme[0]->sub_menu_icons != '') {
           <li class="<?php if (!empty($arr_mod['issue_active'])) echo $arr_mod['issue_active']; ?>">
             <a href="<?php echo site_url('admin/employees/employee_issue'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Add Issues</a>
           </li>
+          <?php } ?>
         </ul>
       </li>
 
@@ -265,18 +268,23 @@ if ($theme[0]->sub_menu_icons != '') {
           <span class="pull-right-container"> <i class="fa fa-angle-left pull-right"></i> </span>
         </a>
         <ul class="treeview-menu">
+          <?php if (false) { ?>
           <li class="<?php if (!empty($arr_mod['selaryemp_active']) || !empty($arr_mod['emp_advanced_sal'])) echo 'active'; ?>">
             <a href="<?php echo site_url('admin/payroll/advanced_salary'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Advanced Loan</a>
           </li>
+          <?php } ?>
           <li class="<?php if (!empty($arr_mod['selary_emp_active'])) echo $arr_mod['selary_emp_active']; ?>">
             <a href="<?php echo site_url('admin/payroll/selary_emp'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Salary</a>
           </li>
+          <?php if (false) { ?>
           <li class="<?php if (!empty($arr_mod['emp_lunch_active'])) echo $arr_mod['emp_lunch_active']; ?>">
             <a href="<?php echo site_url('admin/lunch/lunch_emp_bill'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Lunch Bill</a>
           </li>
+          <?php } ?>
         </ul>
       </li>
 
+      <?php if (false) { // Disabled Store & Projects for Employee ?>
       <!-- 3. Store Submenu (Employee) -->
       <?php 
         $is_emp_store_active = (!empty($arr_mod['invtry_open']) || !empty($arr_mod['iqlist_open']) || !empty($arr_mod['using_list_active']) || !empty($arr_mod['move_open']));
@@ -315,6 +323,7 @@ if ($theme[0]->sub_menu_icons != '') {
           </li>
         </ul>
       </li>
+      <?php } ?>
 
     <?php } else { ?>
 
@@ -361,6 +370,7 @@ if ($theme[0]->sub_menu_icons != '') {
                   <a href="<?php echo site_url('admin/attendance/'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Process</a>
                 </li>
               <?php } ?>
+              <?php if (false) { ?>
               <?php if (in_array('389', $role_resources_ids) || $user_info[0]->user_role_id == 1) { ?>
                 <li class="<?php if (!empty($arr_mod['early_out_req_active'])) echo $arr_mod['early_out_req_active']; ?>">
                   <a href="<?php echo site_url('admin/attendance/early_out_request'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Early Out Requests
@@ -370,10 +380,12 @@ if ($theme[0]->sub_menu_icons != '') {
                   </a>
                 </li>
               <?php } ?>
+              <?php } ?>
             </ul>
           </li>
           <?php } ?>
 
+          <?php if (false) { // Disabled Lunch & Snack ?>
           <!-- Lunch Submenu -->
           <?php if (in_array('1050', $role_resources_ids) || in_array('1051', $role_resources_ids) || in_array('1052', $role_resources_ids) || in_array('1053', $role_resources_ids) || in_array('1054', $role_resources_ids) || in_array('1055', $role_resources_ids) || in_array('1056', $role_resources_ids) || in_array('1057', $role_resources_ids) || in_array('1058', $role_resources_ids) || in_array('1059', $role_resources_ids) || in_array('1060', $role_resources_ids) || $user_info[0]->user_role_id == 1) { ?>
           <li class="treeview <?php if (!empty($arr_mod['lunch_open'])) echo 'active'; ?>">
@@ -514,6 +526,7 @@ if ($theme[0]->sub_menu_icons != '') {
             </ul>
           </li>
           <?php } ?>
+          <?php } // End disabled Lunch & Snack ?>
 
           <!-- Leave Submenu -->
           <?php if (in_array('46', $role_resources_ids) || in_array('124', $role_resources_ids) || $user_info[0]->user_role_id == 1) { ?>
@@ -551,6 +564,7 @@ if ($theme[0]->sub_menu_icons != '') {
                   <a href="<?php echo site_url('admin/payroll/index'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Process Salary</a>
                 </li>
               <?php } ?>
+              <?php if (false) { // Disabled Advance / Allowance / Festival Bonus ?>
               <?php if (in_array('127', $role_resources_ids) || $user_info[0]->user_role_id == 1) { ?>
                 <li class="<?php if (!empty($arr_mod['emp_advanced_sal'])) echo $arr_mod['emp_advanced_sal']; ?>">
                   <a href="<?php echo site_url('admin/payroll/advanced_salary'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Advance / Deduct</a>
@@ -566,10 +580,12 @@ if ($theme[0]->sub_menu_icons != '') {
                   <a href="<?php echo site_url('admin/payroll/emp_festival_bonus'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Festival Bonus</a>
                 </li>
               <?php } ?>
+              <?php } ?>
             </ul>
           </li>
           <?php } ?>
 
+          <?php if (false) { // Disabled Movement, Bill Requisition, Meeting Room ?>
           <!-- Movement Submenu -->
           <?php if (in_array('123', $role_resources_ids) || $user_info[0]->user_role_id == 1) { ?>
           <?php 
@@ -613,11 +629,15 @@ if ($theme[0]->sub_menu_icons != '') {
             </a>
           </li>
           <?php } ?>
+          <?php } // End disabled Movement, Bill Requisition, Meeting Room ?>
 
           <!-- Employees -->
           <?php if (in_array('13', $role_resources_ids) || $user_info[0]->user_role_id == 1) { ?>
             <li class="<?php if (!empty($arr_mod['emp_active'])) echo $arr_mod['emp_active']; ?>">
               <a href="<?php echo site_url('admin/employees'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Employees</a>
+            </li>
+            <li>
+              <a href="<?php echo site_url('admin/employees/increment_pro_list'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Increment / Promotion</a>
             </li>
           <?php } ?>
 
@@ -681,6 +701,7 @@ if ($theme[0]->sub_menu_icons != '') {
       </li>
     <?php } ?>
 
+    <?php if (false) { // Disabled Accounts, Store & Inventory, Doc Submission ?>
     <!-- 2. Accounts -->
     <?php if (in_array('2000', $role_resources_ids) || in_array('2001', $role_resources_ids) || in_array('2002', $role_resources_ids) || in_array('2003', $role_resources_ids) || in_array('2004', $role_resources_ids) || in_array('2005', $role_resources_ids) || in_array('119', $role_resources_ids) || in_array('44', $role_resources_ids) || $user_info[0]->user_role_id == 1) { ?>
       <li class="treeview <?php if (!empty($arr_mod['account'])) echo $arr_mod['account']; ?>">
@@ -1061,7 +1082,9 @@ if ($theme[0]->sub_menu_icons != '') {
         </ul>
       </li>
     <?php } ?>
+    <?php } // End disabled Accounts, Store & Inventory, Doc Submission ?>
 
+    <?php if (false) { // Disabled Admin Reports ?>
     <!-- 5. Admin Reports -->
     <?php if ($user_info[0]->user_role_id == 1 || in_array('117', $role_resources_ids) || in_array('110', $role_resources_ids)) { ?>
       <li class="<?php if (!empty($arr_mod['admin_report'])) echo $arr_mod['admin_report']; ?>">
@@ -1069,6 +1092,7 @@ if ($theme[0]->sub_menu_icons != '') {
           <span>Admin Reports</span>
         </a>
       </li>
+    <?php } ?>
     <?php } ?>
 
     <!-- 6. System -->
@@ -1082,22 +1106,26 @@ if ($theme[0]->sub_menu_icons != '') {
           <span class="pull-right-container"> <i class="fa fa-angle-left pull-right"></i> </span>
         </a>
         <ul class="treeview-menu">
+          <?php if (false) { // Disabled Move Location ?>
           <?php if ($user_info[0]->user_role_id == 1 || $user_info[0]->user_role_id == 2 || in_array('30', $role_resources_ids)) { ?>
             <li class="<?php if (!empty($arr_mod['moveplace'])) echo $arr_mod['moveplace']; ?>">
               <a href="<?php echo site_url('admin/attendance/moveplace'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> Move Location</a>
             </li>
+          <?php } ?>
           <?php } ?>
           <?php if ($user_info[0]->user_role_id == 1) { ?>
             <li class="<?php if (!empty($arr_mod['roles_active'])) echo $arr_mod['roles_active']; ?>">
               <a href="<?php echo site_url('admin/roles'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> <?php echo $this->lang->line('xin_role_urole'); ?></a>
             </li>
           <?php } ?>
+          <?php if (false) { // Disabled Languages ?>
           <?php if ($system[0]->module_language == 'true') { ?>
             <?php if (in_array('89', $role_resources_ids) || $user_info[0]->user_role_id == 1) { ?>
               <li class="<?php if (!empty($arr_mod['languages_active'])) echo $arr_mod['languages_active']; ?>">
                 <a href="<?php echo site_url('admin/languages'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> <?php echo $this->lang->line('xin_multi_language'); ?></a>
               </li>
             <?php } ?>
+          <?php } ?>
           <?php } ?>
           <?php if (in_array('60', $role_resources_ids) || $user_info[0]->user_role_id == 1) { ?>
             <li class="<?php if (!empty($arr_mod['settings_active'])) echo $arr_mod['settings_active']; ?>">
@@ -1135,6 +1163,7 @@ if ($theme[0]->sub_menu_icons != '') {
           <?php } ?>
           <?php } ?>
 
+          <?php if (false) { // Disabled Database Backup & Email Templates ?>
           <?php if (in_array('62', $role_resources_ids) || $user_info[0]->user_role_id == 1) { ?>
             <li class="<?php if (!empty($arr_mod['db_active'])) echo $arr_mod['db_active']; ?>">
               <a href="<?php echo site_url('admin/settings/database_backup'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> <?php echo $this->lang->line('left_db_backup'); ?></a>
@@ -1144,6 +1173,7 @@ if ($theme[0]->sub_menu_icons != '') {
             <li class="<?php if (!empty($arr_mod['email_template_active'])) echo $arr_mod['email_template_active']; ?>">
               <a href="<?php echo site_url('admin/settings/email_template'); ?>"><i class="fa <?php echo $submenuicon; ?>"></i> <?php echo $this->lang->line('left_email_templates'); ?></a>
             </li>
+          <?php } ?>
           <?php } ?>
         </ul>
       </li>

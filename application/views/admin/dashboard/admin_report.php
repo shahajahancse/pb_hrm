@@ -40,19 +40,19 @@
 <div class="box top <?php echo $get_animate; ?>">
     <div class="box-body" id="report_tap_menu">
         <ul class="nav nav-tabs" id="report_taps">
-            <li class="active">
+            <!-- <li>
                 <a href="javascript:void(0)" onclick="loadReport('ta',this)">TA</a>
-            </li>
+            </li> -->
             <li>
                 <a href="javascript:void(0)" onclick="loadReport('leave',this)">Leave</a>
             </li>
-            <li>
+            <li class="active">
                 <a href="javascript:void(0)" onclick="loadReport('attendance',this)">Attendance</a>
             </li>
             <li>
                 <a href="javascript:void(0)" onclick="loadReport('salary',this)">Salary</a>
             </li>
-            <li>
+            <!-- <li>
                 <a href="javascript:void(0)" onclick="loadReport('lunch',this)">Lunch</a>
             </li>
             <li>
@@ -66,13 +66,13 @@
             </li>
             <li>
                 <a href="javascript:void(0)" onclick="loadReport('inventory',this)">Inventory</a>
-            </li>
+            </li> -->
             <li>
                 <a href="javascript:void(0)" onclick="loadReport('hrm',this)">Hrm</a>
             </li>
-            <li>
+            <!-- <li>
                 <a href="javascript:void(0)" onclick="loadReport('snack',this)">Snack</a>
-            </li>
+            </li> -->
         </ul>
     </div>
 </div>
@@ -101,11 +101,11 @@
     }
 
     $(function(){
-        var defaultTab = '<?php echo $this->input->get("tab") ? htmlspecialchars($this->input->get("tab")) : "ta"; ?>';
+        var defaultTab = '<?php echo $this->input->get("tab") ? htmlspecialchars($this->input->get("tab")) : "attendance"; ?>';
         var tabLink = $("#report_taps a[onclick*=\"loadReport('" + defaultTab + "'\"]")[0];
         if (!tabLink) {
             tabLink = $(".nav-tabs li:first a")[0];
-            defaultTab = 'ta';
+            defaultTab = 'attendance';
         }
         loadReport(defaultTab, tabLink);
     });

@@ -154,12 +154,12 @@
           <li class="nav-item active">
             <a class="nav-link " id="daily-tab" data-toggle="tab" href="#daily" role="tab" aria-controls="daily" aria-selected="true">Report</a>
           </li>
-          <li class="nav-item">
+          <!-- <li class="nav-item">
             <a class="nav-link" id="monthly-tab" data-toggle="tab" href="#monthly" role="tab" aria-controls="monthly" aria-selected="false">Excel</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" id="continuously-tab" data-toggle="tab" href="#continuously" role="tab" aria-controls="continuously" aria-selected="false">Continuously</a>
-          </li>
+          </li> -->
       </ul>
       <!-- hh -->
 
@@ -170,8 +170,9 @@
             <button class="btn btn-sm mr-5 rounded" style="background: #2393e3eb; color: white;margin-right: 10px;padding:6px 10px !important;" onclick="actual_salary_sheet_excel()">Salary Sheet</button>
             <button class="btn btn-sm mr-5 rounded" style="background: #2393e3eb; color: white;margin-right: 10px;padding:6px 10px !important;" onclick="actual_salary_sheet_excel_bank(2,1)">Bank Salary Sheet</button>
             <button class="btn btn-sm mr-5 rounded" style="background: #2393e3eb; color: white;margin-right: 10px;padding:6px 10px !important;" onclick="actual_salary_sheet_excel_bank(2,0)">Cash Salary Sheet</button>
-            <button class="btn btn-sm mr-5 rounded" style="background: #2393e3eb; color: white;margin-right: 10px;padding:6px 10px !important;" onclick="report_salary_sheet()">Salary Report</button>
-            <button class="btn btn-sm mr-5 rounded" style="background: #2393e3eb; color: white;margin-right: 10px;padding:6px 10px !important;" onclick="yearly_emp_salary_summary()">Y. Salary Summary</button>
+            <!-- <button class="btn btn-sm mr-5 rounded" style="background: #2393e3eb; color: white;margin-right: 10px;padding:6px 10px !important;" onclick="report_salary_sheet()">Salary Report</button> -->
+            <button class="btn btn-sm mr-5 rounded" style="background: #2393e3eb; color: white;margin-right: 10px;padding:6px 10px !important;" onclick="actual_payslip()">Pay Slip</button>
+            <!-- <button class="btn btn-sm mr-5 rounded" style="background: #2393e3eb; color: white;margin-right: 10px;padding:6px 10px !important;" onclick="yearly_emp_salary_summary()">Y. Salary Summary</button> -->
             <!-- <button class="btn btn-sm mr-5 rounded" style="background: #2393e3eb; color: white;margin-right: 10px;padding:6px 10px !important;" onclick="genarate_payslip()">Genarate Payslip</button>
           <br>
           <br>
@@ -182,7 +183,7 @@
 
         </div>
 
-        <div class="tab-pane fade" id="monthly" role="tabpanel" aria-labelledby="monthly-tab" style="margin-top: 30px;">
+        <!-- <div class="tab-pane fade" id="monthly" role="tabpanel" aria-labelledby="monthly-tab" style="margin-top: 30px;">
           <button class="btn btn-sm mr-5 rounded" style="background: #2393e3eb; color: white;margin-right: 10px;padding:6px 10px !important;" onclick="salary_sheet_excel()">Salary Sheet</button>
 
         </div>
@@ -190,7 +191,7 @@
         <div class="tab-pane fade" id="continuously" role="tabpanel" aria-labelledby="continuously-tab" style="margin-top: 30px;">
           <button class="btn btn-sm btn-success rounded" style="padding:6px 10px !important;" onclick="jobCard()">Job Card</button>
 
-        </div>
+        </div> -->
         <!-- h -->
       </div>
 
@@ -386,6 +387,46 @@
         }
       });
     });
+</script>
+
+<script>
+  function actual_payslip() {
+    var ajaxRequest = new XMLHttpRequest();
+    var salary_month = document.getElementById('salary_month').value;
+    var status = 0;
+
+    if (salary_month == '') {
+      alert('Please select salary month');
+      return;
+    }
+
+    var checkboxes = document.getElementsByName('select_emp_id[]');
+    var sql = get_checked_value(checkboxes);
+    if (sql == '') {
+      alert('Please select employee Id');
+      return;
+    }
+    var array = sql.split(",");
+    if (array.length != 1) {
+      alert('Please select only one employee');
+      return;
+    }
+
+    var data = "salary_month=" + salary_month + "&status=" + status + "&sql=" + sql + "&excel=0";
+    var url = "<?php echo base_url('admin/dashboard/actual_payslip'); ?>";
+
+    ajaxRequest.open("POST", url, true);
+    ajaxRequest.setRequestHeader("Content-type", "application/x-www-form-urlencoded;charset=utf-8");
+    ajaxRequest.send(data);
+
+    ajaxRequest.onreadystatechange = function() {
+      if (ajaxRequest.readyState == 4) {
+        var resp = ajaxRequest.responseText;
+        var a = window.open('', '_blank', 'menubar=1,resizable=1,scrollbars=1,width=1200,height=800');
+        a.document.write(resp);
+      }
+    };
+  }
 </script>
 
 <script>
