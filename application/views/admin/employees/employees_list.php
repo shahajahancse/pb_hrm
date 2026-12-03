@@ -322,7 +322,8 @@
                             </div>
                         </div>
 
-                        <div class="col-md-2">
+                        <input type="hidden" name="floor_status" id="floor_status" value="">
+                        <!-- <div class="col-md-2">
                             <div class="form-group">
                                 <label for="floor_status">Floor Set </label>
                                 <select name="floor_status" id="floor_status" class="form-control">
@@ -331,7 +332,7 @@
                                     <option value="5">5 <sup>th</sup></option>
                                 </select>
                             </div>
-                        </div>
+                        </div> -->
 
                         <div class="col-md-2">
                             <div class="form-group">
@@ -407,7 +408,8 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-2">
+                        <input type="hidden" name="team_type" value="primary">
+                        <!-- <div class="col-md-2">
                             <div class="form-group">
                                 <label for="team_type">Team Type <i class="hrsale-asterisk"><span style="color:red">*</span></i> </label>
                                 <select class="form-control" name="team_type" required>
@@ -415,7 +417,7 @@
                                     <option value="sales">Sales</option>
                                 </select>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
 
                     <div class="row">
@@ -675,7 +677,7 @@
         <h3 class="box-title">Employee List</h3>
         <a target="_blank" href="<?php echo site_url('admin/employees/increment_pro_list/');?>"> List </a>
         <div class="box-tools pull-right">
-            <a class="btn btn-sm btn-primary" target="_blank" href="<?php echo site_url('admin/employees/update_inc_pro/');?>">Increment Record</a>
+            <!-- <a class="btn btn-sm btn-primary" target="_blank" href="<?php echo site_url('admin/employees/update_inc_pro/');?>">Increment Record</a> -->
             <button class="btn btn-sm btn-info" id="inactive">Left Or Resign List</button>
             <a class="text-dark collapsed" data-toggle="collapse" href="#filter_hrsale" aria-expanded="false">
                 <button type="button" class="btn btn-xs btn-primary"> <span class="fa fa-filter"></span>

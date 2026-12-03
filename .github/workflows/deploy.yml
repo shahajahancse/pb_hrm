@@ -1,0 +1,42 @@
+name: Deploy pb_hrm via FTP
+
+on:
+  push:
+    branches:
+      - msa
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: FTP Deploy to hr.priobondhon.com
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Sync files via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 1021
+          protocol: ftp
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            GEMINI.md
+            scratch/**
+            db/**
+            import/**
+            attn_data/**
+            uploads/**
+            application/logs/**
+            application/cache/**
+            application/config/database.php
+            application/config/config.php
+            application/config/service-account.json
+            application/config/jwt.php
+            application/config/email.php

@@ -1500,7 +1500,7 @@ class Employees extends MY_Controller
 			'first_name' => $result[0]->first_name,
 			'last_name' => $result[0]->last_name,
 			'is_leave_on' => $result[0]->is_leave_on,
-			'team_type' => $result[0]->team_type,
+			'team_type' => isset($result[0]->team_type) ? $result[0]->team_type : 'primary',
 			'leave_effective' => $result[0]->leave_effective,
 			'note_file' => $result[0]->note_file,
 			'remark' => $result[0]->remark,

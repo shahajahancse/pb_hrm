@@ -41,19 +41,19 @@
                 </li>
                 <?php }?>
                 <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#xin_leaves"><?php echo $this->lang->line('left_leaves');?></a> </li>
-                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#NDA">NDA</a> </li>
+                <!-- <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#NDA">NDA</a> </li>
                 <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#remarks">Remarks</a> </li>
-                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#salary_review">Salary Review</a> </li>
+                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#salary_review">Salary Review</a> </li> -->
                 <li class="nav-item pull-right" style="margin-right: 10px; margin-top: 4px;">
                     <a href="<?php echo site_url('admin/employees/download_profile/' . $eid); ?>" target="_blank" class="btn btn-sm btn-success" style="background:#0F766E; border-color:#0F766E; font-weight:700; border-radius:6px; color:#fff;">
                         <i class="fa fa-download"></i> Download Profile
                     </a>
                 </li>
-                <li class="nav-item pull-right" style="margin-right: 10px; margin-top: 4px;">
+                <!-- <li class="nav-item pull-right" style="margin-right: 10px; margin-top: 4px;">
                     <a href="<?php echo site_url('admin/reports/employee_lifecycle_view/' . $eid); ?>" target="_blank" class="btn btn-sm btn-primary" style="background:#0177bc; border-color:#0177bc; font-weight:700; border-radius:6px;">
                         <i class="fa fa-eye"></i> Employee Lifecycle Report
                     </a>
-                </li>
+                </li> -->
             </ul>
             <div class="tab-content">
                 <div class="tab-pane <?php echo $get_animate;?> active" id="xin_general">
@@ -70,18 +70,18 @@
                                             data-toggle="list" href="javascript:void(0);" data-profile="3"
                                             data-profile-block="contacts" aria-expanded="true"
                                             id="user_profile_3"><?php echo $this->lang->line('xin_employee_emergency_contacts');?></a>
-                                        <a class="list-group-item list-group-item-action nav-tabs-link"
+                                        <!-- <a class="list-group-item list-group-item-action nav-tabs-link"
                                             data-toggle="list" href="javascript:void(0);" data-profile="4"
                                             data-profile-block="social-networking" aria-expanded="true"
-                                            id="user_profile_4"><?php echo $this->lang->line('xin_e_details_social');?></a>
+                                            id="user_profile_4"><?php echo $this->lang->line('xin_e_details_social');?></a> -->
                                         <a class="list-group-item list-group-item-action nav-tabs-link"
                                             data-toggle="list" href="javascript:void(0);" data-profile="5"
                                             data-profile-block="documents" aria-expanded="true"
                                             id="user_profile_5"><?php echo $this->lang->line('xin_e_details_document');?></a>
-                                        <a class="list-group-item list-group-item-action nav-tabs-link"
+                                        <!-- <a class="list-group-item list-group-item-action nav-tabs-link"
                                             data-toggle="list" href="javascript:void(0);" data-profile="6"
                                             data-profile-block="qualification" aria-expanded="true"
-                                            id="user_profile_6"><?php echo $this->lang->line('xin_e_details_qualification');?></a>
+                                            id="user_profile_6"><?php echo $this->lang->line('xin_e_details_qualification');?></a> -->
                                         <a class="list-group-item list-group-item-action nav-tabs-link"
                                             data-toggle="list" href="javascript:void(0);" data-profile="8"
                                             data-profile-block="bank-account" aria-expanded="true"
@@ -90,14 +90,14 @@
                                             data-toggle="list" href="javascript:void(0);" data-profile="9"
                                             data-profile-block="change-password" aria-expanded="true"
                                             id="user_profile_9"><?php echo $this->lang->line('xin_e_details_cpassword');?></a>
-                                        <a class="list-group-item list-group-item-action nav-tabs-link"
+                                        <!-- <a class="list-group-item list-group-item-action nav-tabs-link"
                                             data-toggle="list" href="javascript:void(0);" data-profile="13"
                                             data-profile-block="contract" aria-expanded="true" id="user_profile_13">
                                             <?php echo $this->lang->line('xin_e_details_contract');?> </a>
                                         <a class="list-group-item list-group-item-action nav-tabs-link"
                                             data-toggle="list" href="javascript:void(0);" data-profile="14"
                                             data-profile-block="emp_info_form" aria-expanded="true" id="user_profile_14">
-                                            Employee Information Form </a>
+                                            Employee Information Form </a> -->
                                     </div>
                                 </div>
 
@@ -345,7 +345,8 @@
                                                         </div>
                                                         <?php } ?>
 
-                                                        <div class="col-md-3">
+                                                        <input type="hidden" name="team_type" value="<?php echo htmlspecialchars((string)$team_type, ENT_QUOTES, 'UTF-8'); ?>">
+                                                        <!-- <div class="col-md-3">
                                                             <div class="form-group">
                                                                 <label for="team_type">Team Type</label>
                                                                 <select class="form-control" name="team_type">
@@ -353,7 +354,7 @@
                                                                     <option value="sales" <?php if($team_type=='sales'):?> selected <?php endif;?>>Sales</option>
                                                                 </select>
                                                             </div>
-                                                        </div>
+                                                        </div> -->
 
                                                     </div>
 
