@@ -679,16 +679,19 @@
         <div class="box-tools pull-right">
             <!-- <a class="btn btn-sm btn-primary" target="_blank" href="<?php echo site_url('admin/employees/update_inc_pro/');?>">Increment Record</a> -->
             <button class="btn btn-sm btn-info" id="inactive">Left Or Resign List</button>
+            <?php if (false) { // Disabled Filter & Report dropdown ?>
             <a class="text-dark collapsed" data-toggle="collapse" href="#filter_hrsale" aria-expanded="false">
                 <button type="button" class="btn btn-xs btn-primary"> <span class="fa fa-filter"></span>
                     <?php echo $this->lang->line('xin_filter');?></button>
-            </a> <button type="button" class="btn btn-xs btn-primary dropdown-toggle" data-toggle="dropdown"
+            </a>
+            <button type="button" class="btn btn-xs btn-primary dropdown-toggle" data-toggle="dropdown"
                 aria-expanded="false"><span class="fa fa-bar-chart"></span>
                 <?php echo $this->lang->line('xin_report');?> <span class="fa fa-caret-down"></span></button>
             <ul class="dropdown-menu">
                 <li><a href="<?php echo site_url('admin/reports/employees/');?>"
                         target="_blank"><?php echo $this->lang->line('xin_filter_employement_report');?></a></li>
             </ul>
+            <?php } ?>
         </div>
     </div>
 

@@ -1009,13 +1009,13 @@
                           </thead>
                           <tbody>
                           <?php
-                          	if($system[0]->multi_shifts == '1'){
+                          	if(!empty($system[0]->multi_shifts) && $system[0]->multi_shifts == '1'){
 							  	$office_shift_ids = explode(',',$user[0]->office_shift_id);
 								foreach($office_shift_ids as $multi_shift_id):
 								$shift_info = $this->Employees_model->read_shift_information($multi_shift_id);
 							?>
                             <tr>
-                              <td><?php echo $shift_info[0]->shift_name;?></td>
+                              <td><?php echo !empty($shift_info[0]->shift_name) ? $shift_info[0]->shift_name : '--';?></td>
                             </tr>
                             <?php
 								endforeach;
@@ -1023,7 +1023,7 @@
 								$shift_info = $this->Employees_model->read_shift_information($user[0]->office_shift_id);
 								?>
                                 <tr>
-                                  <td><?php echo $shift_info[0]->shift_name;?></td>
+                                  <td><?php echo !empty($shift_info[0]->shift_name) ? $shift_info[0]->shift_name : '--';?></td>
                                 </tr>
                              <?php   
 							}

@@ -80,7 +80,7 @@ class Tickets_model extends CI_Model {
 	
 	public function get_employee_tickets($id) {
 	 	
-		$sql = 'SELECT st.*, ste.* FROM xin_support_tickets as st, xin_support_tickets_employees as ste WHERE st.ticket_id=ste.ticket_id and (ste.employee_id = ? || st.created_by = ?) group by st.ticket_id';
+		$sql = 'SELECT st.* FROM xin_support_tickets as st WHERE st.created_by = ? OR EXISTS (SELECT 1 FROM xin_support_tickets_employees as ste WHERE ste.ticket_id = st.ticket_id AND ste.employee_id = ?)';
 		$binds = array($id,$id);
 		$query = $this->db->query($sql, $binds);
 		return $query;

@@ -1535,6 +1535,7 @@ class Reports extends MY_Controller
 
 		// dd($status);
 		$this->db->select('user_id as emp_id, first_name, last_name');
+		$this->db->where('user_id !=', 3);
         if ($status == 0) {
 			$this->db->where_in('status', [1,4,5]);
         }
@@ -1563,6 +1564,7 @@ class Reports extends MY_Controller
 		$department = $this->input->get('department');
 		$designation = $this->input->get('designation');
 		$this->db->select('user_id as emp_id, first_name, last_name');
+		$this->db->where('user_id !=', 3);
 		//status
 		if ($status == 0 && $status != 'All') {
 			$this->db->where_in('status', [1,4,5]);

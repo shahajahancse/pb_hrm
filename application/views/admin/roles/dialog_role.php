@@ -148,9 +148,10 @@ jQuery("#treeview_m1").kendoTreeView({
 		{ id: "", class: "role-checkbox-modal", text: "HR Department", add_info: "", check: "<?php echo r_check('12', $role_resources_ids); ?>", value: "12", items: [
 			{ id: "", class: "role-checkbox-modal", text: "Attendance", add_info: "", check: "<?php echo r_check('27', $role_resources_ids); ?>", value: "27", items: [
 				{ id: "", class: "role-checkbox-modal", text: "File Upload", add_info: "", check: "<?php echo r_check('1001', $role_resources_ids); ?>", value: "1001"},
-				{ id: "", class: "role-checkbox-modal", text: "Process", add_info: "", check: "<?php echo r_check('1002', $role_resources_ids); ?>", value: "1002"},
-				{ id: "", class: "role-checkbox-modal", text: "Early Out Requests", add_info: "", check: "<?php echo r_check('389', $role_resources_ids); ?>", value: "389"}
+				{ id: "", class: "role-checkbox-modal", text: "Process", add_info: "", check: "<?php echo r_check('1002', $role_resources_ids); ?>", value: "1002"}
+				/* ,{ id: "", class: "role-checkbox-modal", text: "Early Out Requests", add_info: "", check: "<?php echo r_check('389', $role_resources_ids); ?>", value: "389"} */
 			]},
+			/*
 			{ id: "", class: "role-checkbox-modal", text: "Lunch", add_info: "", check: "<?php echo r_check('1050', $role_resources_ids); ?>", value: "1050", items: [
 				{ id: "", class: "role-checkbox-modal", text: "Today lunch", add_info: "", check: "<?php echo r_check('1052', $role_resources_ids); ?>", value: "1052"},
 				{ id: "", class: "role-checkbox-modal", text: "Lunch List", add_info: "", check: "<?php echo r_check('1051', $role_resources_ids); ?>", value: "1051"},
@@ -173,16 +174,18 @@ jQuery("#treeview_m1").kendoTreeView({
 				{ id: "", class: "role-checkbox-modal", text: "Reports", add_info: "", check: "<?php echo r_check('12106', $role_resources_ids); ?>", value: "12106"},
 				{ id: "", class: "role-checkbox-modal", text: "Snack Package", add_info: "", check: "<?php echo r_check('12107', $role_resources_ids); ?>", value: "12107"}
 			]},
+			*/
 			{ id: "", class: "role-checkbox-modal", text: "Leave", add_info: "", check: "<?php echo r_check('46', $role_resources_ids); ?>", value: "46", items: [
 				{ id: "", class: "role-checkbox-modal", text: "Leave Entry", add_info: "", check: "<?php echo r_check('46', $role_resources_ids); ?>", value: "46"},
 				{ id: "", class: "role-checkbox-modal", text: "Leave", add_info: "", check: "<?php echo r_check('124', $role_resources_ids); ?>", value: "124"}
 			]},
 			{ id: "", class: "role-checkbox-modal", text: "Payroll", add_info: "", check: "<?php echo r_check('32', $role_resources_ids); ?>", value: "32", items: [
-				{ id: "", class: "role-checkbox-modal", text: "Process Salary", add_info: "", check: "<?php echo r_check('1021', $role_resources_ids); ?>", value: "1021"},
-				{ id: "", class: "role-checkbox-modal", text: "Advance / Deduct", add_info: "", check: "<?php echo r_check('127', $role_resources_ids); ?>", value: "127"},
+				{ id: "", class: "role-checkbox-modal", text: "Process Salary", add_info: "", check: "<?php echo r_check('1021', $role_resources_ids); ?>", value: "1021"}
+				/* ,{ id: "", class: "role-checkbox-modal", text: "Advance / Deduct", add_info: "", check: "<?php echo r_check('127', $role_resources_ids); ?>", value: "127"},
 				{ id: "", class: "role-checkbox-modal", text: "Allowance", add_info: "", check: "<?php echo r_check('127', $role_resources_ids); ?>", value: "127"},
-				{ id: "", class: "role-checkbox-modal", text: "Festival Bonus", add_info: "", check: "<?php echo r_check('128', $role_resources_ids); ?>", value: "128"}
+				{ id: "", class: "role-checkbox-modal", text: "Festival Bonus", add_info: "", check: "<?php echo r_check('128', $role_resources_ids); ?>", value: "128"} */
 			]},
+			/*
 			{ id: "", class: "role-checkbox-modal", text: "Movement", add_info: "", check: "<?php echo r_check('123', $role_resources_ids); ?>", value: "123", items: [
 				{ id: "", class: "role-checkbox-modal", text: "TA Reports", add_info: "", check: "<?php echo r_check('123', $role_resources_ids); ?>", value: "123"},
 				{ id: "", class: "role-checkbox-modal", text: "TA List", add_info: "", check: "<?php echo r_check('123', $role_resources_ids); ?>", value: "123"},
@@ -191,6 +194,7 @@ jQuery("#treeview_m1").kendoTreeView({
 			]},
 			{ id: "", class: "role-checkbox-modal", text: "Bill Requisition", add_info: "", check: "<?php echo r_check('1001', $role_resources_ids); ?>", value: "1001"},
 			{ id: "", class: "role-checkbox-modal", text: "Meeting Room", add_info: "", check: "<?php echo r_check('99', $role_resources_ids); ?>", value: "99"},
+			*/
 			{ id: "", class: "role-checkbox-modal", text: "Employees", add_info: "", check: "<?php echo r_check('13', $role_resources_ids); ?>", value: "13", items: [
 				{ id: "", class: "role-checkbox-modal", text: "Enable Employees", add_info: "", check: "<?php echo r_check('13', $role_resources_ids); ?>", value: "13"},
 				{ id: "", class: "role-checkbox-modal", text: "Add Employee", add_info: "", check: "<?php echo r_check('201', $role_resources_ids); ?>", value: "201"},
@@ -200,7 +204,7 @@ jQuery("#treeview_m1").kendoTreeView({
 			{ id: "", class: "role-checkbox-modal", text: "Settings", add_info: "", check: "<?php echo r_check('60', $role_resources_ids); ?>", value: "60", items: [
 				{ id: "", class: "role-checkbox-modal", text: "Holiday", add_info: "", check: "<?php echo r_check('8', $role_resources_ids); ?>", value: "8"},
 				{ id: "", class: "role-checkbox-modal", text: "Weekend", add_info: "", check: "<?php echo r_check('8', $role_resources_ids); ?>", value: "8"},
-				{ id: "", class: "role-checkbox-modal", text: "Long Day", add_info: "", check: "<?php echo r_check('8', $role_resources_ids); ?>", value: "8"},
+				/* { id: "", class: "role-checkbox-modal", text: "Long Day", add_info: "", check: "<?php echo r_check('8', $role_resources_ids); ?>", value: "8"}, */
 				{ id: "", class: "role-checkbox-modal", text: "Schedule", add_info: "", check: "<?php echo r_check('8', $role_resources_ids); ?>", value: "8"},
 				{ id: "", class: "role-checkbox-modal", text: "Shift", add_info: "", check: "<?php echo r_check('8', $role_resources_ids); ?>", value: "8"},
 				{ id: "", class: "role-checkbox-modal", text: "Leave Type", add_info: "", check: "<?php echo r_check('61', $role_resources_ids); ?>", value: "61"},
@@ -211,6 +215,7 @@ jQuery("#treeview_m1").kendoTreeView({
 			]}
 		]},
 
+		/*
 		// 2. Accounts
 		{ id: "", class: "role-checkbox-modal", text: "Accounts", add_info: "", check: "<?php echo r_check('2000', $role_resources_ids); ?>", value: "2000", items: [
 			{ id: "", class: "role-checkbox-modal", text: "Petty Cash", add_info: "", check: "<?php echo r_check('2004', $role_resources_ids); ?>", value: "2004"},
@@ -292,19 +297,20 @@ jQuery("#treeview_m2").kendoTreeView({
 		{ id: "", class: "role-checkbox-modal", text: "Admin Reports", add_info: "", check: "<?php echo r_check('117', $role_resources_ids); ?>", value: "110", items: [
 			{ id: "", class: "role-checkbox-modal", text: "Admin Reports", add_info: "", check: "<?php echo r_check('117', $role_resources_ids); ?>", value: "117"}
 		]},
+		*/
 
 		// 6. System
 		{ id: "", class: "role-checkbox-modal", text: "System", add_info: "", check: "<?php echo r_check('57', $role_resources_ids); ?>", value: "57", items: [
-			{ id: "", class: "role-checkbox-modal", text: "Move Location", add_info: "", check: "<?php echo r_check('30', $role_resources_ids); ?>", value: "30"},
+			/* { id: "", class: "role-checkbox-modal", text: "Move Location", add_info: "", check: "<?php echo r_check('30', $role_resources_ids); ?>", value: "30"}, */
 			{ id: "", class: "role-checkbox-modal", text: "Roles & Permissions", add_info: "", check: "<?php echo r_check('60', $role_resources_ids); ?>", value: "60"},
-			{ id: "", class: "role-checkbox-modal", text: "Multi Language", add_info: "", check: "<?php echo r_check('89', $role_resources_ids); ?>", value: "89"},
-			{ id: "", class: "role-checkbox-modal", text: "Settings", add_info: "", check: "<?php echo r_check('60', $role_resources_ids); ?>", value: "60"},
-			{ id: "", class: "role-checkbox-modal", text: "Setup Modules", add_info: "", check: "<?php echo r_check('93', $role_resources_ids); ?>", value: "93"},
+			/* { id: "", class: "role-checkbox-modal", text: "Multi Language", add_info: "", check: "<?php echo r_check('89', $role_resources_ids); ?>", value: "89"}, */
+			{ id: "", class: "role-checkbox-modal", text: "Settings", add_info: "", check: "<?php echo r_check('60', $role_resources_ids); ?>", value: "60"}
+			/* ,{ id: "", class: "role-checkbox-modal", text: "Setup Modules", add_info: "", check: "<?php echo r_check('93', $role_resources_ids); ?>", value: "93"},
 			{ id: "", class: "role-checkbox-modal", text: "Theme Settings", add_info: "", check: "<?php echo r_check('94', $role_resources_ids); ?>", value: "94"},
 			{ id: "", class: "role-checkbox-modal", text: "Payment Gateway", add_info: "", check: "<?php echo r_check('118', $role_resources_ids); ?>", value: "118"},
 			{ id: "", class: "role-checkbox-modal", text: "Constants", add_info: "", check: "<?php echo r_check('61', $role_resources_ids); ?>", value: "61"},
 			{ id: "", class: "role-checkbox-modal", text: "Database Backup", add_info: "", check: "<?php echo r_check('62', $role_resources_ids); ?>", value: "62"},
-			{ id: "", class: "role-checkbox-modal", text: "Email Templates", add_info: "", check: "<?php echo r_check('63', $role_resources_ids); ?>", value: "63"}
+			{ id: "", class: "role-checkbox-modal", text: "Email Templates", add_info: "", check: "<?php echo r_check('63', $role_resources_ids); ?>", value: "63"} */
 		]}
 	]
 });

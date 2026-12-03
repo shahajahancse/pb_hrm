@@ -97,6 +97,7 @@ class Profile extends MY_Controller {
 			'youtube_link' => isset($result[0]->youtube_link)? $result[0]->youtube_link:'',
 			'google_plus_link' => isset($result[0]->google_plus_link)? $result[0]->google_plus_link:'',
 			'instagram_link' => isset($result[0]->instagram_link)? $result[0]->instagram_link:'',
+			'pinterest_link' => isset($result[0]->pinterest_link)? $result[0]->pinterest_link:'',
 			'last_login_date' => $result[0]->last_login_date,
 			'last_login_ip' => $result[0]->last_login_ip,
 			'all_countries' => $this->Xin_model->get_countries(),

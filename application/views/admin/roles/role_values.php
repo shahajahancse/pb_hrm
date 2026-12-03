@@ -12,9 +12,10 @@
 	{ id: "", class: "role-checkbox", text: "HR Department", add_info: "", value: "12", items: [
 		{ id: "", class: "role-checkbox", text: "Attendance", add_info: "", value: "27", items: [
 			{ id: "", class: "role-checkbox", text: "File Upload", add_info: "", value: "1001"},
-			{ id: "", class: "role-checkbox", text: "Process", add_info: "", value: "1002"},
-			{ id: "", class: "role-checkbox", text: "Early Out Requests", add_info: "", value: "389"}
+			{ id: "", class: "role-checkbox", text: "Process", add_info: "", value: "1002"}
+			/* ,{ id: "", class: "role-checkbox", text: "Early Out Requests", add_info: "", value: "389"} */
 		]},
+		/*
 		{ id: "", class: "role-checkbox", text: "Lunch", add_info: "", value: "1050", items: [
 			{ id: "", class: "role-checkbox", text: "Today lunch", add_info: "", value: "1052"},
 			{ id: "", class: "role-checkbox", text: "Lunch List", add_info: "", value: "1051"},
@@ -37,16 +38,18 @@
 			{ id: "", class: "role-checkbox", text: "Reports", add_info: "", value: "12106"},
 			{ id: "", class: "role-checkbox", text: "Snack Package", add_info: "", value: "12107"}
 		]},
+		*/
 		{ id: "", class: "role-checkbox", text: "Leave", add_info: "", value: "46", items: [
 			{ id: "", class: "role-checkbox", text: "Leave Entry", add_info: "", value: "46"},
 			{ id: "", class: "role-checkbox", text: "Leave", add_info: "", value: "124"}
 		]},
 		{ id: "", class: "role-checkbox", text: "Payroll", add_info: "", value: "32", items: [
-			{ id: "", class: "role-checkbox", text: "Process Salary", add_info: "", value: "1021"},
-			{ id: "", class: "role-checkbox", text: "Advance / Deduct", add_info: "", value: "127"},
+			{ id: "", class: "role-checkbox", text: "Process Salary", add_info: "", value: "1021"}
+			/* ,{ id: "", class: "role-checkbox", text: "Advance / Deduct", add_info: "", value: "127"},
 			{ id: "", class: "role-checkbox", text: "Allowance", add_info: "", value: "127"},
-			{ id: "", class: "role-checkbox", text: "Festival Bonus", add_info: "", value: "128"}
+			{ id: "", class: "role-checkbox", text: "Festival Bonus", add_info: "", value: "128"} */
 		]},
+		/*
 		{ id: "", class: "role-checkbox", text: "Movement", add_info: "", value: "123", items: [
 			{ id: "", class: "role-checkbox", text: "TA Reports", add_info: "", value: "123"},
 			{ id: "", class: "role-checkbox", text: "TA List", add_info: "", value: "123"},
@@ -55,6 +58,7 @@
 		]},
 		{ id: "", class: "role-checkbox", text: "Bill Requisition", add_info: "", value: "1001"},
 		{ id: "", class: "role-checkbox", text: "Meeting Room", add_info: "", value: "99"},
+		*/
 		{ id: "", class: "role-checkbox", text: "Employees", add_info: "", value: "13", items: [
 			{ id: "", class: "role-checkbox", text: "Enable Employees", add_info: "", value: "13"},
 			{ id: "", class: "role-checkbox", text: "Add Employee", add_info: "", value: "201"},
@@ -64,7 +68,7 @@
 		{ id: "", class: "role-checkbox", text: "Settings", add_info: "", value: "60", items: [
 			{ id: "", class: "role-checkbox", text: "Holiday", add_info: "", value: "8"},
 			{ id: "", class: "role-checkbox", text: "Weekend", add_info: "", value: "8"},
-			{ id: "", class: "role-checkbox", text: "Long Day", add_info: "", value: "8"},
+			/* { id: "", class: "role-checkbox", text: "Long Day", add_info: "", value: "8"}, */
 			{ id: "", class: "role-checkbox", text: "Schedule", add_info: "", value: "8"},
 			{ id: "", class: "role-checkbox", text: "Shift", add_info: "", value: "8"},
 			{ id: "", class: "role-checkbox", text: "Leave Type", add_info: "", value: "61"},
@@ -75,6 +79,7 @@
 		]}
 	]},
 
+	/*
 	// 2. Accounts
 	{ id: "", class: "role-checkbox", text: "Accounts", add_info: "", value: "2000", items: [
 		{ id: "", class: "role-checkbox", text: "Petty Cash", add_info: "", value: "2004"},
@@ -158,19 +163,20 @@
 	{ id: "", class: "role-checkbox", text: "Admin Reports", add_info: "", value: "110", items: [
 		{ id: "", class: "role-checkbox", text: "Admin Reports", add_info: "", value: "117"}
 	]},
+	*/
 
 	// 6. System
 	{ id: "", class: "role-checkbox", text: "System", add_info: "", value: "57", items: [
-		{ id: "", class: "role-checkbox", text: "Move Location", add_info: "", value: "30"},
+		/* { id: "", class: "role-checkbox", text: "Move Location", add_info: "", value: "30"}, */
 		{ id: "", class: "role-checkbox", text: "Roles & Permissions", add_info: "", value: "60"},
-		{ id: "", class: "role-checkbox", text: "Multi Language", add_info: "", value: "89"},
-		{ id: "", class: "role-checkbox", text: "Settings", add_info: "", value: "60"},
-		{ id: "", class: "role-checkbox", text: "Setup Modules", add_info: "", value: "93"},
+		/* { id: "", class: "role-checkbox", text: "Multi Language", add_info: "", value: "89"}, */
+		{ id: "", class: "role-checkbox", text: "Settings", add_info: "", value: "60"}
+		/* ,{ id: "", class: "role-checkbox", text: "Setup Modules", add_info: "", value: "93"},
 		{ id: "", class: "role-checkbox", text: "Theme Settings", add_info: "", value: "94"},
 		{ id: "", class: "role-checkbox", text: "Payment Gateway", add_info: "", value: "118"},
 		{ id: "", class: "role-checkbox", text: "Constants", add_info: "", value: "61"},
 		{ id: "", class: "role-checkbox", text: "Database Backup", add_info: "", value: "62"},
-		{ id: "", class: "role-checkbox", text: "Email Templates", add_info: "", value: "63"}
+		{ id: "", class: "role-checkbox", text: "Email Templates", add_info: "", value: "63"} */
 	]}
 
 	]

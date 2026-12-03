@@ -12,9 +12,11 @@
   <li class="nav-item">
     <a style="color:red" class="nav-link" id="delete-tab" data-toggle="tab" href="#delete" role="tab" aria-controls="delete" aria-selected="false">Delete</a>
   </li>
+  <?php /*
   <li class="nav-item">
     <a style="color:red" class="nav-link" id="punishment-tab" data-toggle="tab" href="#punishment" role="tab" aria-controls="punishment" aria-selected="false">Modify Attendance</a>
   </li>
+  */ ?>
 
 </ul>
 
@@ -78,6 +80,7 @@
     </div>
   </div>
 
+  <?php /*
   <div class="tab-pane fade" id="punishment" role="tabpanel" aria-labelledby="punishment-tab">
     <div class="row">
       <div class="col-md-12">
@@ -110,6 +113,7 @@
       </div>
     </div>
   </div>
+  */ ?>
 </div>
 
 
@@ -405,7 +409,7 @@
         "sql": sql,
       },
       success: function(response) {
-        if (response == 'Successfully') {
+        if (response.trim() === 'Successfully') {
           showSuccessAlert('Record Successfully Updated','no');
         }else{
           showErrorAlert(response);
@@ -414,6 +418,9 @@
   }
 
   function manual_entry_ajax(e){
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
     var url_b = "<?php echo base_url('admin/attendance/manual_attendance'); ?>";
 
     status = document.querySelector("input[type='radio'][name=check_value]:checked").value;
@@ -431,6 +438,16 @@
 
     if(sql == ''){
       alert('Please select employee Id');
+      return ;
+    }
+
+    if(date == ''){
+      alert('Please select date');
+      return ;
+    }
+
+    if(in_time == '' && out_time == ''){
+      alert('Please enter In Time or Out Time');
       return ;
     }
 
@@ -455,7 +472,7 @@
         "contact_person": contact_person
       },
       success: function(response) {
-        if (response == 'Successfully') {
+        if (response.trim() === 'Successfully') {
           showSuccessAlert('Successfully Added Attendance','no');
         }else{
           showErrorAlert(response);

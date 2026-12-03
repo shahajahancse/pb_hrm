@@ -710,26 +710,37 @@ class Attendance extends MY_Controller
                 throw new Exception("No data posted");
             }
 
-            $date = $this->input->post('date');
-            $sql = $this->input->post('sql');
-            $emp_id = explode(',', trim($sql));
+            $date = trim((string)$this->input->post('date'));
+            $sql = trim((string)$this->input->post('sql'));
+            $emp_id = array_values(array_filter(array_map('trim', explode(',', $sql))));
+
+            if (empty($date) || strtotime($date) === false) {
+                throw new Exception("Date is required");
+            }
+
+            if (empty($emp_id)) {
+                throw new Exception("Please select employee Id");
+            }
 
             if (count($emp_id) > 1) {
                 throw new Exception("Required to one employee Id at a time");
             }
 
+            $target_emp_id = $emp_id[0];
+
             $this->db->trans_start();
 
-            $this->db->where("employee_id", $sql);
+            $this->db->where("employee_id", $target_emp_id);
             $this->db->where("attendance_date", date("Y-m-d", strtotime($date)));
             $this->db->delete('xin_attendance_time');
 
 
             $in_time = date('Y-m-d 00:00:00', strtotime($date));
             $out_time = date('Y-m-d 23:59:59', strtotime($date));
-            $proxi_id = $this->db->where('emp_id', $sql)->get('xin_proxi')->row()->proxi_id;
+            $proxi_row = $this->db->where('emp_id', $target_emp_id)->get('xin_proxi')->row();
+            $proxi_id = $proxi_row ? trim((string)$proxi_row->proxi_id) : null;
 
-            if (is_null($proxi_id)) {
+            if ($proxi_id === null || $proxi_id === '') {
                 throw new Exception("Proxi Id not found for this employee");
             }
 
@@ -746,7 +757,7 @@ class Attendance extends MY_Controller
                 exit;
             }
         } catch (Exception $e) {
-            echo 'Error';
+            echo $e->getMessage();
             exit;
         }
     }
@@ -793,53 +804,65 @@ class Attendance extends MY_Controller
     public function manual_attendance()
     {
         if (!empty($_POST)) {
-            $date = $this->input->post('date');
-            $in_time = $this->input->post('in_time');
-            $out_time = $this->input->post('out_time');
+            $date = trim((string)$this->input->post('date'));
+            $in_time = trim((string)$this->input->post('in_time'));
+            $out_time = trim((string)$this->input->post('out_time'));
             $reason = $this->input->post('reason');
             $location = $this->input->post('location');
             $project_name = $this->input->post('project_name');
             $contact_person = $this->input->post('contact_person');
             $status = $this->input->post('status');
-            $sql = $this->input->post('sql');
+            $sql = trim((string)$this->input->post('sql'));
 
-            $emp_id = explode(',', trim($sql));
+            $emp_id = array_values(array_filter(array_map('trim', explode(',', $sql))));
 
-            if (count($emp_id)>1) {
+            if (empty($emp_id)) {
+                echo "Please select employee Id";
+                exit;
+            }
+
+            if (count($emp_id) > 1) {
                 echo "Required to Punch Id of one employee at a time";
                 exit;
             }
 
-            if (empty($date)) {
+            if (empty($date) || strtotime($date) === false) {
                 echo "Date is required";
+                exit;
+            }
+
+            if ($in_time === '' && $out_time === '') {
+                echo "Please enter In Time or Out Time";
                 exit;
             }
 
             $prev_4days = date('Y-m-d', strtotime('-3 days', strtotime(date('Y-m-d'))));
             $session = $this->session->userdata('username');
-            if ($session['role_id'] != 1 && strtotime($date) < strtotime($prev_4days)) {
+            $role_id = isset($session['role_id']) ? (int)$session['role_id'] : 0;
+            if ($role_id !== 1 && strtotime($date) < strtotime($prev_4days)) {
                 echo "Date is not allowed before 4 days";
                 exit;
             }
 
-            $in_time = $in_time ? date('Y-m-d H:i:s', strtotime($date .' '. $in_time)) : '';
-            $out_time = $out_time ? date('Y-m-d H:i:s', strtotime($date .' '. $out_time)) : '';
+            $in_time = $in_time !== '' ? date('Y-m-d H:i:s', strtotime($date . ' ' . $in_time)) : '';
+            $out_time = $out_time !== '' ? date('Y-m-d H:i:s', strtotime($date . ' ' . $out_time)) : '';
+
+            $this->db->trans_start();
 
             // dd($in_time .' = '. $out_time);
             foreach ($emp_id as $key => $row) {
-                $proxi_id = $this->db->where('emp_id', $row)->get('xin_proxi')->row()->proxi_id;
+                $proxi_row = $this->db->where('emp_id', $row)->get('xin_proxi')->row();
+                $proxi_id = $proxi_row ? trim((string)$proxi_row->proxi_id) : null;
                 $name = $this->db->where('user_id', $row)->get('xin_employees')->row();
-                if ($proxi_id == null) {
-                    echo "Required to Punch Id of $name->first_name $name->last_name";
-                    exit;
-                } elseif ($proxi_id == ' ') {
-                    echo "Required to Punch Id of $name->first_name $name->last_name";
+                $emp_name = $name ? trim($name->first_name . ' ' . $name->last_name) : $row;
+                if ($proxi_id === null || $proxi_id === '') {
+                    echo "Required to Punch Id of $emp_name";
                     exit;
                 }
 
-                if($session['role_id'] != 1) {
-                    if($name->is_management==1){
-                        echo "You don't have permission to add punch for this employee $name->first_name  $name->last_name on this time";
+                if ($role_id !== 1) {
+                    if ($name && !empty($name->is_management) && $name->is_management == 1) {
+                        echo "You don't have permission to add punch for this employee $emp_name on this time";
                         exit;
                     }
                 }
@@ -899,6 +922,7 @@ class Attendance extends MY_Controller
                         $this->db->insert("xin_employee_move_register", $comData);
 
                     } else {
+                        $comData = array();
                         if ($out_time != '' && $in_time != '' && $reason != '') {
                             $comData = array(
                                 'out_time'    => $out_time,
@@ -932,7 +956,9 @@ class Attendance extends MY_Controller
                                 'out_time'    => $out_time,
                             );
                         }
-                        $this->db->where('id', $query->row()->id)->update('xin_employee_move_register', $comData);
+                        if (!empty($comData)) {
+                            $this->db->where('id', $query->row()->id)->update('xin_employee_move_register', $comData);
+                        }
                     }
                 }
             }
@@ -940,8 +966,9 @@ class Attendance extends MY_Controller
             $this->Attendance_model->attn_process($date, $emp_id, 1);
 
             if (!empty($reason)) {
+                $formatted_date = date('Y-m-d', strtotime($date));
                 foreach ($emp_id as $emp) {
-                    $this->db->where('employee_id', $emp)->where('attendance_date', $date)->update('xin_attendance_time', array('comment' => $reason));
+                    $this->db->where('employee_id', $emp)->where('attendance_date', $formatted_date)->update('xin_attendance_time', array('comment' => $reason));
                 }
             }
             $this->db->trans_complete();

@@ -247,7 +247,7 @@ class Employees extends MY_Controller
 		foreach ($employee->result() as $key => $r) {
 			// get company
 			$company = $this->Xin_model->read_company_info($r->company_id);
-			if ((int) $r->user_role_id === 10 || (int) $r->user_id === 121) {
+			if ((int) $r->user_role_id === 10 || (int) $r->user_id === 121 || (int) $r->user_id === 3) {
 				continue;
 			}
 			$total_valid++;
@@ -364,8 +364,6 @@ class Employees extends MY_Controller
 					<a style="height: 38px;display: inherit;padding: 4px;margin: 3px;border: 1px solid darkgrey;border-radius: 6px;cursor: pointer;" href="' . site_url() . 'admin/employees/detail/' . $r->user_id . '"><button type="button" class="btn icon-btn btn-xs btn-default waves-effect waves-light"><span class="fa fa-arrow-circle-right"></span></button> View Details </a>
 
 					' . $lrip . '
-					<a style="height: 38px;display: inherit;padding: 4px;margin: 3px;border: 1px solid darkgrey;border-radius: 6px;cursor: pointer;" onclick="employee_warning(' . $r->user_id . ')" data-toggle="tooltip" data-placement="top" title="Employee Warning"><button type="button" class="btn btn-xs btn-success"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></button> Warning</a>
-
 					' . $del_opt . '
 				</div>
 			</div>';

@@ -13,7 +13,9 @@ class Attendance_model extends CI_Model
     public function attn_process($process_date, $emp_ids, $status = null){
         set_time_limit(0);
         ini_set('memory_limit', '1024M');
-        $role_id = $this->session->userdata('user_id')['role_id'];
+        $session_user_id = $this->session->userdata('user_id');
+        $session_username = $this->session->userdata('username');
+        $role_id = isset($session_user_id['role_id']) ? (int)$session_user_id['role_id'] : (isset($session_username['role_id']) ? (int)$session_username['role_id'] : 0);
 
         // check previous date process
         $processMonth = date('Y-m', strtotime($process_date));
@@ -50,17 +52,20 @@ class Attendance_model extends CI_Model
         // end check future date process
 
         // check confirm attendance of 4 day before
-        $confirm_date = date("Y-m-d", strtotime("-4 day", strtotime($process_date)));
-        $confirm_check = $this->db->where('attn_date', $confirm_date)->get('xin_attendance_time_confirm')->row();
-        if(empty($confirm_check) && $role_id != 1) {
-            return json_encode([
-                "status" => "success",
-                "message" => 'Sorry! Please Confirm Attendance for '.date("Y-m-d", strtotime($confirm_date)).' first.'
-            ]);
+        if ($this->db->table_exists('xin_attendance_time_confirm')) {
+            $confirm_date = date("Y-m-d", strtotime("-4 day", strtotime($process_date)));
+            $confirm_check = $this->db->where('attn_date', $confirm_date)->get('xin_attendance_time_confirm')->row();
+            if(empty($confirm_check) && $role_id != 1) {
+                return json_encode([
+                    "status" => "success",
+                    "message" => 'Sorry! Please Confirm Attendance for '.date("Y-m-d", strtotime($confirm_date)).' first.'
+                ]);
+            }
         }
         // end check confirm attendance of 4 day before
 
-        // check attendance process of previous day
+        // check attendance process of previous day (disabled per user request)
+        /*
         $check_day = date("Y-m-d", strtotime("-1 day", strtotime($process_date)));
         $att_check = $this->db->where('attendance_date', $check_day)->get('xin_attendance_time');
         if($att_check->num_rows() < 1) {
@@ -69,6 +74,7 @@ class Attendance_model extends CI_Model
                 "message" => 'Sorry! Please process '.date("Y-m-d", strtotime("-1 day", strtotime($process_date))).' first.'
             ]);
         }
+        */
         // end check attendance process of previous day
 
         // check salary final process
@@ -1149,7 +1155,7 @@ class Attendance_model extends CI_Model
         $this->db->join('xin_departments', 'xin_departments.department_id = xin_employees.department_id', 'left');
         $this->db->join('xin_designations', 'xin_designations.designation_id = xin_employees.designation_id', 'left');
 
-        if ($late_status != null && $late_status != 0 && $late_status != '') {
+        if ($late_status !== null && $late_status !== 'null' && $late_status != 0 && $late_status !== '') {
             $this->db->where("xin_attendance_time.late_status", 1);
         }
 
@@ -1831,6 +1837,7 @@ class Attendance_model extends CI_Model
         if ($emp_type) {
             $this->db->where('e.user_role_id', $emp_type);
         }
+        $this->db->where('e.user_id !=', 3);
 
         $this->db->group_by('e.user_id');
         $this->db->order_by('e.user_id', 'ASC');
@@ -1864,6 +1871,7 @@ class Attendance_model extends CI_Model
         if ($emp_type) {
             $this->db->where('e.user_role_id', $emp_type);
         }
+        $this->db->where('e.user_id !=', 3);
 
         $this->db->order_by('e.user_id', 'ASC');
         return $this->db->get()->result();
