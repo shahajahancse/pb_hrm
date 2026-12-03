@@ -65,8 +65,8 @@ class Attendance_model extends CI_Model
         // end check confirm attendance of 4 day before
 
         // check attendance process of previous day (disabled per user request)
-        /*
         $check_day = date("Y-m-d", strtotime("-1 day", strtotime($process_date)));
+        /*
         $att_check = $this->db->where('attendance_date', $check_day)->get('xin_attendance_time');
         if($att_check->num_rows() < 1) {
             return json_encode([
