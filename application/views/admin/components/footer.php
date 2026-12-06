@@ -292,3 +292,28 @@ if ($theme[0]->fixed_layout == 'true') {
     $(".select22").select2();
   })
 </script>
+<?php
+// Clear rendered flash messages so they never persist across reloads or other pages
+if (isset($this->session)) {
+    $flash_keys = array('success', 'error', 'leave_success', 'leave_error', 'message', 'msg');
+    $this->session->unset_userdata($flash_keys);
+    foreach ($flash_keys as $fk) {
+        if (isset($_SESSION[$fk])) {
+            unset($_SESSION[$fk]);
+        }
+        if (isset($_SESSION['__ci_vars'][$fk])) {
+            unset($_SESSION['__ci_vars'][$fk]);
+        }
+    }
+}
+?>
+<script>
+  $(document).ready(function () {
+    var $alerts = $('.content-wrapper .alert-success, .content-wrapper .alert-danger, .content .alert-success, .content .alert-danger');
+    if ($alerts.length) {
+      setTimeout(function () {
+        $alerts.fadeOut('slow');
+      }, 2500);
+    }
+  });
+</script>
