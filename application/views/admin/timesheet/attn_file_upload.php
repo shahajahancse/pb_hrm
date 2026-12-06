@@ -109,9 +109,10 @@
           success: function(response){
 
             if(response.status == 'success') {
-              alert(response.message)
+              alert(response.message);
+              location.reload();
             } else {
-              alert(response.message)
+              alert(response.message);
             }
           },
           error: function(xhr) {
