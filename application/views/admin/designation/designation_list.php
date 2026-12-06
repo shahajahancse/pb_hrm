@@ -7,9 +7,9 @@ $session = $this->session->userdata('username');
 <?php $system = $this->Xin_model->read_setting_info(1);?>
 <?php $get_animate = $this->Xin_model->get_content_animate();?>
 <?php $role_resources_ids = $this->Xin_model->user_role_resource(); ?>
-<?php if(in_array('243',$role_resources_ids)) {?>
 <?php $user_info = $this->Xin_model->read_user_info($session['user_id']);?>
 <div class="row m-b-1 <?php echo $get_animate;?>">
+<?php if(in_array('243',$role_resources_ids) || (!empty($user_info) && in_array((int)$user_info[0]->user_role_id, array(1, 2), true))) {?>
   <div class="col-md-4">
     <div class="box">
       <div class="box-header with-border">

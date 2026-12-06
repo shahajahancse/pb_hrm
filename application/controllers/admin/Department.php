@@ -126,12 +126,13 @@ class Department extends MY_Controller {
 				$d_name = '--';	
 			}
 			
-			if(in_array('241',$role_resources_ids)) { //edit
+			$is_admin_role = isset($session['role_id']) && in_array((int)$session['role_id'], array(1, 2), true);
+			if(in_array('241',$role_resources_ids) || $is_admin_role) { //edit
 				$edit = '<span data-toggle="tooltip" data-placement="top" title="'.$this->lang->line('xin_edit').'"><button type="button" class="btn icon-btn btn-xs btn-default waves-effect waves-light"  data-toggle="modal" data-target="#edit-modal-data"  data-department_id="'. $r->sub_department_id . '"><span class="fa fa-pencil"></span></button></span>';
 			} else {
 				$edit = '';
 			}
-			if(in_array('242',$role_resources_ids)) { // delete
+			if(in_array('242',$role_resources_ids) || $is_admin_role) { // delete
 				$delete = '<span data-toggle="tooltip" data-placement="top" title="'.$this->lang->line('xin_delete').'"><button type="button" class="btn icon-btn btn-xs btn-danger waves-effect waves-light delete" data-toggle="modal" data-target=".delete-modal" data-record-id="'. $r->sub_department_id . '"><span class="fa fa-trash"></span></button></span>';
 			} else {
 				$delete = '';
@@ -207,12 +208,13 @@ class Department extends MY_Controller {
 				$location_name = '--';	
 			}
 			
-			if(in_array('241',$role_resources_ids)) { //edit
+			$is_admin_role = isset($session['role_id']) && in_array((int)$session['role_id'], array(1, 2), true);
+			if(in_array('241',$role_resources_ids) || $is_admin_role) { //edit
 				$edit = '<span data-toggle="tooltip" data-placement="top" title="'.$this->lang->line('xin_edit').'"><button type="button" class="btn icon-btn btn-xs btn-default waves-effect waves-light"  data-toggle="modal" data-target="#edit-modal-data"  data-department_id="'. $r->department_id . '"><span class="fa fa-pencil"></span></button></span>';
 			} else {
 				$edit = '';
 			}
-			if(in_array('242',$role_resources_ids)) { // delete
+			if(in_array('242',$role_resources_ids) || $is_admin_role) { // delete
 				$delete = '<span data-toggle="tooltip" data-placement="top" title="'.$this->lang->line('xin_delete').'"><button type="button" class="btn icon-btn btn-xs btn-danger waves-effect waves-light delete" data-toggle="modal" data-target=".delete-modal" data-record-id="'. $r->department_id . '"><span class="fa fa-trash"></span></button></span>';
 			} else {
 				$delete = '';
