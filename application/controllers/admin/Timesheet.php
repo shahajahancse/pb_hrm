@@ -62,7 +62,8 @@ class Timesheet extends MY_Controller
 			redirect('admin/');
 		}
 
-		$upload_date = date('Y-m-d', strtotime($this->input->post('upload_date')));
+		$raw_upload_date = $this->input->post('upload_date');
+		$upload_date = !empty($raw_upload_date) ? date('Y-m-d', strtotime((string)$raw_upload_date)) : date('Y-m-d');
 		// dd($upload_date);
 
 		if (!empty($_FILES['upload_file']['name'])) {
