@@ -4,6 +4,7 @@ $this->db->select('xin_employees.first_name,xin_employees.last_name,xin_employee
 $this->db->from('xin_employees');
 $this->db->join('xin_employee_bankaccount', 'xin_employees.user_id = xin_employee_bankaccount.employee_id', 'left');
 $this->db->where('xin_employees.user_role_id', 3);
+$this->db->where('xin_employees.user_id !=', 3);
 $this->db->where_in('xin_employees.status', array(1, 4, 5, 6));
 $query = $this->db->get();
 $result = $query->result();
@@ -36,7 +37,7 @@ $result = $query->result();
       <td><?= $res->account_number ?></td>
       <td><?= $res->bank_name ?></td>
       <td><?= $res->bank_branch ?></td>
-      <td><?= date('d-m-Y',strtotime($res->created_at)) ?></td>
+      <td><?= !empty($res->created_at) ? date('d-m-Y', strtotime((string)$res->created_at)) : '--' ?></td>
     </tr>
     <?php endforeach; ?>
   <table>
