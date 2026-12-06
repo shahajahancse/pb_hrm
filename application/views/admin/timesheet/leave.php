@@ -3,7 +3,8 @@
 
 $error = $this->session->flashdata('leave_error');
 $success = $this->session->flashdata('leave_success');
-unset($_SESSION['leave_error'], $_SESSION['leave_success'], $_SESSION['__ci_vars']['leave_error'], $_SESSION['__ci_vars']['leave_success']);
+$this->session->unset_userdata(array('leave_error', 'leave_success', 'error', 'success'));
+unset($_SESSION['leave_error'], $_SESSION['leave_success'], $_SESSION['error'], $_SESSION['success'], $_SESSION['__ci_vars']['leave_error'], $_SESSION['__ci_vars']['leave_success'], $_SESSION['__ci_vars']['error'], $_SESSION['__ci_vars']['success']);
 ?>
 <?php
       $user = $this->Xin_model->read_employee_info($session['user_id']);

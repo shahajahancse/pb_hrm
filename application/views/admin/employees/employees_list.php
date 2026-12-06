@@ -663,6 +663,7 @@
 <?php
 $emp_flash_success = $this->session->flashdata('success');
 $emp_flash_error = $this->session->flashdata('error');
+$this->session->unset_userdata(array('success', 'error'));
 unset($_SESSION['success'], $_SESSION['error'], $_SESSION['__ci_vars']['success'], $_SESSION['__ci_vars']['error']);
 if (!empty($emp_flash_success)) { ?>
     <div class="alert alert-success alert-dismissible" id="emp_flash_alert">
