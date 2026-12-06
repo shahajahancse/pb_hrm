@@ -31,11 +31,13 @@ if (!empty($success)) {
 if (!empty($error) || !empty($success)) {
   ?>
 <script>
-  setTimeout(function () {
-    if (window.jQuery) {
-      jQuery('#leave_flash_alert').fadeOut('slow');
-    }
-  }, 4000);
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (window.jQuery) {
+        jQuery('#leave_flash_alert').fadeOut('slow');
+      }
+    }, 2500);
+  });
 </script>
 <?php
 }

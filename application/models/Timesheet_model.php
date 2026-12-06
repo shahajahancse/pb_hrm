@@ -819,6 +819,7 @@
 		$this->db->join("xin_leave_type as lt", "lt.leave_type_id = la.leave_type_id", 'left');
 		$this->db->join("xin_departments as d", "d.department_id = e.department_id", 'left');
 		$this->db->join("xin_designations as des", "des.designation_id = e.designation_id", 'left');
+		$this->db->where("la.employee_id !=", 3);
 		if ($id != null) {
 			$this->db->where("la.employee_id", $id);
 		}
