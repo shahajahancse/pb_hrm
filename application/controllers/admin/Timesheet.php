@@ -70,6 +70,11 @@ class Timesheet extends MY_Controller
 			$check = $this->db->where('upload_date', $upload_date)->get('xin_att_file_upload')->num_rows();
 			if ($check == 0) {
 				$upload_file = $this->upload_attn_file($_FILES['upload_file']);
+				if (empty($upload_file)) {
+					$response = ['status' => 'error', 'message' => strip_tags($this->upload->display_errors()) ?: 'File upload failed'];
+					echo json_encode($response);
+					exit;
+				}
 
 				$comData = array(
 					'upload_file' => $upload_file,
@@ -104,8 +109,12 @@ class Timesheet extends MY_Controller
 	// attendance file upload
 	public function upload_attn_file($upload_file = array())
 	{
-		if ($upload_file["name"] != '') {
-			$config['upload_path'] = realpath(APPPATH . '../attn_data'); //'./attn_data/';
+		if (!empty($upload_file["name"])) {
+			$upload_dir = rtrim(FCPATH, '/\\') . DIRECTORY_SEPARATOR . 'attn_data';
+			if (!is_dir($upload_dir)) {
+				@mkdir($upload_dir, 0755, true);
+			}
+			$config['upload_path'] = $upload_dir . DIRECTORY_SEPARATOR;
 			$config['allowed_types'] = 'txt';
 			$config['max_size'] = '20000';
 			$config['max_width'] = '10000';
@@ -134,7 +143,7 @@ class Timesheet extends MY_Controller
 		}
 
 		$rawfile_name = $query->row()->upload_file;
-		$file_name = "attn_data/$rawfile_name";
+		$file_name = rtrim(FCPATH, '/\\') . DIRECTORY_SEPARATOR . "attn_data" . DIRECTORY_SEPARATOR . $rawfile_name;
 		if (file_exists($file_name)) {
 			$lines = file($file_name);
 			$out = array();
