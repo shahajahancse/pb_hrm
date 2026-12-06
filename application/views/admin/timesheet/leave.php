@@ -12,18 +12,31 @@ $success = $this->session->flashdata('success');
       // dd($user);
 ?>
 <?php
-if (isset($error)){
+if (!empty($error)){
   ?>
-<div class="alert alert-danger" role="alert">
+<div class="alert alert-danger alert-dismissible" role="alert" id="leave_flash_alert">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
     <?php echo $error; ?>
 </div>
 <?php
 }
-if (isset($success)) {
+if (!empty($success)) {
   ?>
-<div class="alert alert-success" role="alert">
+<div class="alert alert-success alert-dismissible" role="alert" id="leave_flash_alert">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
     <?php echo $success; ?>
 </div>
+<?php
+}
+if (!empty($error) || !empty($success)) {
+  ?>
+<script>
+  setTimeout(function () {
+    if (window.jQuery) {
+      jQuery('#leave_flash_alert').fadeOut('slow');
+    }
+  }, 4000);
+</script>
 <?php
 }
 ?>

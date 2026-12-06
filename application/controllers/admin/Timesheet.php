@@ -4389,6 +4389,9 @@ class Timesheet extends MY_Controller
 		// }
 		// dd($leave->result());
 		foreach ($leave->result() as $r) {
+			if ((int)$r->employee_id === 3) {
+				continue;
+			}
 
 			// get start date and end date
 			$user = $this->Xin_model->read_user_info($r->employee_id);
