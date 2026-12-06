@@ -39,7 +39,7 @@
   </div>
 </div>
 
-<div id="loader"  align="center" style="margin:0 auto; width:600px; overflow:hidden; display:none; margin-top:10px;"><img src="<?php echo base_url();?>/uploads/ajax-loader.gif" /></div>
+<div id="loader"  align="center" style="margin:0 auto; width:600px; overflow:hidden; display:none; margin-top:10px;"><img src="<?php echo base_url('skin/img/ajax-loader.gif'); ?>" /></div>
 
 <div class="box <?php echo $get_animate;?>">
   <div class="box-header with-border">
@@ -114,8 +114,8 @@
               alert(response.message)
             }
           },
-          error: function(response) {
-            alert(response.message)
+          error: function(xhr) {
+            alert(xhr.responseText || 'File upload failed');
           }
       });
       return false;

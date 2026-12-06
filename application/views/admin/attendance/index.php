@@ -283,7 +283,7 @@
 
         <!-- loader -->
         <div id="loader" align="center" style="margin:0 auto; width:600px; overflow:hidden; display:none; margin-top:10px;">
-            <img src="<?php echo base_url(); ?>/uploads/ajax-loader.gif" />
+            <img src="<?php echo base_url('skin/img/ajax-loader.gif'); ?>" />
         </div>
 
         <!-- employee report content start -->
