@@ -1,8 +1,9 @@
 <?php /* Leave Application view */ ?>
 <?php $session = $this->session->userdata('username');
 
-$error = $this->session->flashdata('error');
-$success = $this->session->flashdata('success');
+$error = $this->session->flashdata('leave_error');
+$success = $this->session->flashdata('leave_success');
+unset($_SESSION['leave_error'], $_SESSION['leave_success'], $_SESSION['__ci_vars']['leave_error'], $_SESSION['__ci_vars']['leave_success']);
 ?>
 <?php
       $user = $this->Xin_model->read_employee_info($session['user_id']);

@@ -1877,12 +1877,12 @@ class Timesheet extends MY_Controller
 				$this->db->update('leave_balanace', $rdata);
 			}
 
-			$this->session->set_flashdata('success', $this->lang->line('xin_success_leave__status_updated'));
+			$this->session->set_flashdata('leave_success', $this->lang->line('xin_success_leave__status_updated'));
 			// automatically leave process start
 			$this->Attendance_model->leave_process($this->input->post('leave_id'));
 
 		} else {
-			$this->session->set_flashdata('error', $this->lang->line('xin_error_msg'));
+			$this->session->set_flashdata('leave_error', $this->lang->line('xin_error_msg'));
 		}
 		// Load the URL Helper
 		$this->load->helper('url');
@@ -1995,12 +1995,12 @@ class Timesheet extends MY_Controller
 				$this->db->where('year', $y);
 				$this->db->update('leave_balanace', $rdata);
 			}
-			$this->session->set_flashdata('success', $this->lang->line('xin_success_leave__status_updated'));
+			$this->session->set_flashdata('leave_success', $this->lang->line('xin_success_leave__status_updated'));
 			$this->Attendance_model->leave_process($id);
 
 			redirect('admin/timesheet/leave');
 		} else {
-			$this->session->set_flashdata('error', $this->lang->line('xin_error_msg'));
+			$this->session->set_flashdata('leave_error', $this->lang->line('xin_error_msg'));
 			redirect('admin/timesheet/leave');
 		}
 	}

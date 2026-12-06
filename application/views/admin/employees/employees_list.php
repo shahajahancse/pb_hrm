@@ -660,16 +660,33 @@
 </div>
 <?php }?>
 
-<?php if ($this->session->flashdata('success')) { ?>
-    <div class="alert alert-success">
-        <?= $this->session->flashdata('success'); ?>
+<?php
+$emp_flash_success = $this->session->flashdata('success');
+$emp_flash_error = $this->session->flashdata('error');
+unset($_SESSION['success'], $_SESSION['error'], $_SESSION['__ci_vars']['success'], $_SESSION['__ci_vars']['error']);
+if (!empty($emp_flash_success)) { ?>
+    <div class="alert alert-success alert-dismissible" id="emp_flash_alert">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <?= $emp_flash_success; ?>
     </div>
 <?php } ?>
 
-<?php if ($this->session->flashdata('error')) { ?>
-    <div class="alert alert-danger">
-        <?= $this->session->flashdata('error'); ?>
+<?php if (!empty($emp_flash_error)) { ?>
+    <div class="alert alert-danger alert-dismissible" id="emp_flash_alert">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <?= $emp_flash_error; ?>
     </div>
+<?php } ?>
+<?php if (!empty($emp_flash_success) || !empty($emp_flash_error)) { ?>
+<script>
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (window.jQuery) {
+        jQuery('#emp_flash_alert').fadeOut('slow');
+      }
+    }, 2500);
+  });
+</script>
 <?php } ?>
 
 <div class="box <?php echo $get_animate;?>">
