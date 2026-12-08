@@ -2477,10 +2477,13 @@ class Employees extends MY_Controller
 				if (in_array($ext, $allowed)) {
 					$tmp_name = $_FILES["p_file"]["tmp_name"];
 					$profile = "uploads/profile/";
+					if (!is_dir(FCPATH . $profile)) {
+						@mkdir(FCPATH . $profile, 0755, true);
+					}
 					$set_img = base_url() . "uploads/profile/";
 					$name = basename($_FILES["p_file"]["name"]);
 					$newfilename = 'profile_' . round(microtime(true)) . '.' . $ext;
-					move_uploaded_file($tmp_name, $profile . $newfilename);
+					move_uploaded_file($tmp_name, FCPATH . $profile . $newfilename);
 					$fname = $newfilename;
 				}
 			}
@@ -2495,10 +2498,13 @@ class Employees extends MY_Controller
 
 					$tmp_name = $_FILES["n_file"]["tmp_name"];
 					$profile = "uploads/profile/";
+					if (!is_dir(FCPATH . $profile)) {
+						@mkdir(FCPATH . $profile, 0755, true);
+					}
 					$set_img = base_url() . "uploads/profile/";
 					$name = basename($_FILES["n_file"]["name"]);
 					$newfilename = 'profile_' . round(microtime(true)) . '.' . $ext;
-					move_uploaded_file($tmp_name, $profile . $newfilename);
+					move_uploaded_file($tmp_name, FCPATH . $profile . $newfilename);
 					$nname = $newfilename;
 				}
 			}
@@ -2995,12 +3001,15 @@ class Employees extends MY_Controller
 					if (in_array($ext, $allowed)) {
 						$tmp_name = $_FILES["p_file"]["tmp_name"];
 						$profile = "uploads/profile/";
+						if (!is_dir(FCPATH . $profile)) {
+							@mkdir(FCPATH . $profile, 0755, true);
+						}
 						$set_img = base_url() . "uploads/profile/";
 						// basename() may prevent filesystem traversal attacks;
 						// further validation/sanitation of the filename may be appropriate
 						$name = basename($_FILES["p_file"]["name"]);
 						$newfilename = 'profile_' . round(microtime(true)) . '.' . $ext;
-						move_uploaded_file($tmp_name, $profile . $newfilename);
+						move_uploaded_file($tmp_name, FCPATH . $profile . $newfilename);
 						$fname = $newfilename;
 
 						//UPDATE Employee info in DB

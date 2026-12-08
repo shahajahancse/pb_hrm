@@ -959,7 +959,7 @@ class Settings extends MY_Controller
                     // further validation/sanitation of the filename may be appropriate
                     $name = basename($_FILES["favicon"]["name"]);
                     $newfilename3 = 'favicon_' . round(microtime(true)) . '.' . $ext3;
-                    move_uploaded_file($tmp_name3, $profile3 . $newfilename3);
+                    move_uploaded_file($tmp_name3, FCPATH . $profile3 . $newfilename3);
                     $fname3 = $newfilename3;
 
                 } else {
@@ -1015,7 +1015,7 @@ class Settings extends MY_Controller
                         // further validation/sanitation of the filename may be appropriate
                         $name = basename($_FILES["p_file"]["name"]);
                         $newfilename = 'profile_background_' . round(microtime(true)) . '.' . $ext;
-                        move_uploaded_file($tmp_name, $profile . $newfilename);
+                        move_uploaded_file($tmp_name, FCPATH . $profile . $newfilename);
                         $fname = $newfilename;
 
                         $data = array(
