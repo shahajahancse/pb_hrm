@@ -611,7 +611,7 @@
       </div>
       <div class="box-body">
         <?php $attributes = array('name' => 'logo_info', 'id' => 'logo_info', 'autocomplete' => 'off');?>
-        <?php $hidden = array('company_logo' => 'UPDATE');?>
+        <?php $hidden = array('company_logo' => 'UPDATE', 'type' => 'logo_info');?>
         <?php echo form_open_multipart('admin/settings/logo_info/'.$company_info_id, $attributes, $hidden);?>
         <div class="row">
           <div class="col-md-6">
