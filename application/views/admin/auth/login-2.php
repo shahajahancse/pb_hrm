@@ -85,8 +85,16 @@ endif;
             <div class="brand-col">
               <div class="headline">
                 <!-- brand-logo start -->
+                <?php
+                  $login_logo = base_url('skin/img/default_logo.png');
+                  if (!empty($company[0]->sign_in_logo) && file_exists(FCPATH . 'uploads/logo/signin/' . $company[0]->sign_in_logo)) {
+                    $login_logo = base_url('uploads/logo/signin/' . $company[0]->sign_in_logo);
+                  } elseif (!empty($company[0]->logo) && $company[0]->logo !== 'no file' && file_exists(FCPATH . 'uploads/logo/' . $company[0]->logo)) {
+                    $login_logo = base_url('uploads/logo/' . $company[0]->logo);
+                  }
+                ?>
                 <div class="brand-logo">
-                  <img src="<?php echo base_url();?>uploads/logo/signin/<?php echo $company[0]->sign_in_logo;?>" alt="hrsale-logo">
+                  <img src="<?php echo $login_logo; ?>" alt="<?php echo htmlspecialchars($company[0]->company_name); ?>" style="max-width:120px;max-height:90px;">
                 </div>
                 <div>
                  <p style="color: black;font-size: 18px;font-weight: bold;"><?= $company[0]->company_name?></p>
