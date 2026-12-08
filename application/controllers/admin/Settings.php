@@ -883,7 +883,7 @@ class Settings extends MY_Controller
                 //checking image type
                 $allowed = array('png', 'jpg', 'jpeg', 'pdf', 'gif');
                 $filename = $_FILES['p_file']['name'];
-                $ext = pathinfo($filename, PATHINFO_EXTENSION);
+                $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
 
                 if (in_array($ext, $allowed)) {
                     $tmp_name = $_FILES["p_file"]["tmp_name"];

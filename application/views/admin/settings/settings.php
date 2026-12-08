@@ -11,7 +11,7 @@
     <div class="col-lg-3 col-md-3">
       <div class="card">
           <div class="card-blocks">
-        <div class="list-group"> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item active" href="#system" data-setting="3" data-profile-block="system" data-toggle="tab" aria-expanded="true" id="setting_3"> <i class="fa fa-tv"></i> <?php echo $this->lang->line('xin_system');?> </a> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#general" data-setting="1" data-profile-block="general" data-toggle="tab" aria-expanded="true" id="setting_1"> <i class="fa fa-user"></i> <?php echo $this->lang->line('xin_general');?> </a> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#role" data-profile="4" data-profile-block="role" data-toggle="tab" aria-expanded="true" id="setting_4"> <i class="fa fa-unlock-alt"></i> <?php echo $this->lang->line('xin_employee_role');?> </a>
+        <div class="list-group"> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item active" href="#system" data-setting="3" data-profile-block="system" data-toggle="tab" aria-expanded="true" id="setting_3"> <i class="fa fa-tv"></i> <?php echo $this->lang->line('xin_system');?> </a> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#general" data-setting="1" data-profile-block="general" data-toggle="tab" aria-expanded="true" id="setting_1"> <i class="fa fa-user"></i> <?php echo $this->lang->line('xin_general');?> </a> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#role" data-profile="4" data-profile-block="role" data-toggle="tab" aria-expanded="true" id="setting_4"> <i class="fa fa-unlock-alt"></i> <?php echo $this->lang->line('xin_employee_role');?> </a> <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#company_logo" data-setting="11" data-profile-block="company_logo" data-toggle="tab" aria-expanded="true" id="setting_11"> <i class="fa fa-image"></i> <?php echo $this->lang->line('xin_system_logos') ?: 'System Logo';?> </a>
           <?php if (false) { // Disabled unused Settings tabs: Payroll, Recruitment, Email Notifications, Files Manager, Performance ?>
           <a class="list-group-item list-group-item-action nav-tabs-link hrsale-tab-item" href="#payroll" data-profile="6" data-profile-block="payroll" data-toggle="tab" aria-expanded="true" id="setting_6"> <i class="fa fa-money"></i> <?php echo $this->lang->line('left_payroll');?> </a>
           <?php if($system[0]->module_orgchart=='true'){?>
@@ -597,5 +597,74 @@
       </div>
     </div>
   </div>
+  <div class="col-lg-9 col-md-9 current-tab <?php echo $get_animate;?>" id="company_logo" style="display:none;">
+    <?php
+      $cinfo_logo = $this->Xin_model->read_company_info(1);
+      $cur_logo = !empty($cinfo_logo[0]->logo) ? $cinfo_logo[0]->logo : '';
+      $cur_logo_src = ($cur_logo !== '' && $cur_logo !== 'no file' && file_exists(FCPATH . 'uploads/logo/' . $cur_logo))
+        ? base_url('uploads/logo/' . $cur_logo)
+        : base_url('skin/img/default_logo.png');
+    ?>
+    <div class="box mb-4">
+      <div class="box-header with-border">
+        <h3 class="box-title"> <?php echo $this->lang->line('xin_system_logos') ?: 'System Logo';?> </h3>
+      </div>
+      <div class="box-body">
+        <?php $attributes = array('name' => 'logo_info', 'id' => 'logo_info', 'autocomplete' => 'off');?>
+        <?php $hidden = array('company_logo' => 'UPDATE');?>
+        <?php echo form_open_multipart('admin/settings/logo_info/'.$company_info_id, $attributes, $hidden);?>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="p_file"><?php echo $this->lang->line('xin_first_logo') ?: 'System Logo';?></label>
+              <input type="file" class="form-control-file" id="p_file" name="p_file" accept=".png,.jpg,.jpeg,.gif">
+            </div>
+            <img src="<?php echo $cur_logo_src; ?>" width="70" style="margin-left:10px;margin-bottom:10px;background:#3c8dbc;padding:4px;border-radius:4px;" id="u_file_1">
+            <br>
+            <small class="text-muted">- <?php echo $this->lang->line('xin_logo_files_only') ?: 'Upload files only: gif, png, jpg, jpeg';?></small>
+            <div class="form-actions box-footer" style="margin-top:15px;">
+              <button type="submit" class="btn btn-primary"> <i class="fa fa-check-square-o"></i> <?php echo $this->lang->line('xin_save');?> </button>
+            </div>
+          </div>
+        </div>
+        <?php echo form_close(); ?>
+      </div>
+    </div>
+  </div>
 </div>
 </section>
+<script>
+  window.addEventListener('load', function () {
+    if (!window.jQuery) return;
+    jQuery('#logo_info').on('submit', function (e) {
+      e.preventDefault();
+      var $form = jQuery(this);
+      var formData = new FormData(this);
+      jQuery.ajax({
+        url: $form.attr('action'),
+        type: 'POST',
+        data: formData,
+        contentType: false,
+        processData: false,
+        dataType: 'json',
+        success: function (JSON) {
+          if (JSON.error && JSON.error !== '') {
+            if (window.toastr) toastr.error(JSON.error); else alert(JSON.error);
+          } else {
+            if (JSON.img) {
+              jQuery('#u_file_1').attr('src', JSON.img);
+              jQuery('.brand-logo').attr('src', JSON.img);
+            }
+            if (window.toastr) toastr.success(JSON.result || 'Logo updated'); else alert(JSON.result || 'Logo updated');
+          }
+          if (JSON.csrf_hash) {
+            jQuery('input[name="csrf_hrsale"]').val(JSON.csrf_hash);
+          }
+        },
+        error: function (xhr) {
+          alert(xhr.responseText || 'Logo upload failed');
+        }
+      });
+    });
+  });
+</script>
