@@ -888,12 +888,15 @@ class Settings extends MY_Controller
                 if (in_array($ext, $allowed)) {
                     $tmp_name = $_FILES["p_file"]["tmp_name"];
                     $profile = "uploads/logo/";
+                    if (!is_dir(FCPATH . $profile)) {
+                        @mkdir(FCPATH . $profile, 0755, true);
+                    }
                     $set_img = base_url() . "uploads/logo/";
                     // basename() may prevent filesystem traversal attacks;
                     // further validation/sanitation of the filename may be appropriate
                     $name = basename($_FILES["p_file"]["name"]);
                     $newfilename = 'logo_' . round(microtime(true)) . '.' . $ext;
-                    move_uploaded_file($tmp_name, $profile . $newfilename);
+                    move_uploaded_file($tmp_name, FCPATH . $profile . $newfilename);
                     $fname = $newfilename;
 
                 } else {
@@ -948,6 +951,9 @@ class Settings extends MY_Controller
                 if (in_array($ext3, $allowed3)) {
                     $tmp_name3 = $_FILES["favicon"]["tmp_name"];
                     $profile3 = "uploads/logo/favicon/";
+                    if (!is_dir(FCPATH . $profile3)) {
+                        @mkdir(FCPATH . $profile3, 0755, true);
+                    }
                     $set_img3 = base_url() . "uploads/logo/favicon/";
                     // basename() may prevent filesystem traversal attacks;
                     // further validation/sanitation of the filename may be appropriate
@@ -1001,6 +1007,9 @@ class Settings extends MY_Controller
                     if (in_array($ext, $allowed)) {
                         $tmp_name = $_FILES["p_file"]["tmp_name"];
                         $profile = "uploads/profile/background/";
+                        if (!is_dir(FCPATH . $profile)) {
+                            @mkdir(FCPATH . $profile, 0755, true);
+                        }
                         $set_img = base_url() . "uploads/profile/background/";
                         // basename() may prevent filesystem traversal attacks;
                         // further validation/sanitation of the filename may be appropriate

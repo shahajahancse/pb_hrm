@@ -1053,7 +1053,11 @@ class Timesheet extends MY_Controller
 
 		$fileLocation = '';
 		if (!empty($_FILES['attachment']['name'])) {
-			$config['upload_path']   = './uploads/leave/';
+			$leave_upload_dir = rtrim(FCPATH, '/\\') . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'leave';
+			if (!is_dir($leave_upload_dir)) {
+				@mkdir($leave_upload_dir, 0755, true);
+			}
+			$config['upload_path']   = $leave_upload_dir . DIRECTORY_SEPARATOR;
 			$config['allowed_types'] = 'gif|jpg|png|pdf';
 			$config['encrypt_name']  = true;
 			$config['max_size']      = 10048;
@@ -1620,7 +1624,11 @@ class Timesheet extends MY_Controller
 
 		// upload attachment
 		if ($_FILES['attachment']['tmp_name'] != '') {
-			$config['upload_path'] = './uploads/leave/';
+			$leave_upload_dir = rtrim(FCPATH, '/\\') . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'leave';
+			if (!is_dir($leave_upload_dir)) {
+				@mkdir($leave_upload_dir, 0755, true);
+			}
+			$config['upload_path'] = $leave_upload_dir . DIRECTORY_SEPARATOR;
 			$config['allowed_types'] = 'gif|jpg|png|pdf';
 			$config['encrypt_name'] = true;
 			$config['max_size'] = 10048;

@@ -356,14 +356,19 @@
 
 <header class="main-header">
     <!-- Logo -->
+    <?php
+      $hdr_logo = (!empty($company_info[0]->logo) && file_exists(FCPATH . 'uploads/logo/' . $company_info[0]->logo))
+        ? base_url('uploads/logo/' . $company_info[0]->logo)
+        : base_url('skin/img/default_logo.png');
+    ?>
     <a href="<?php echo site_url('admin/dashboard/');?>" class="logo">
         <!-- mini logo for sidebar mini 50x50 pixels -->
         <span class="logo-mini"><b><img alt="<?php echo $system[0]->application_name;?>"
-                    src="<?php echo base_url();?>uploads/logo/<?php echo $company_info[0]->logo;?>" class="brand-logo"
+                    src="<?php echo $hdr_logo;?>" class="brand-logo"
                     style="width:32px;"></b></span>
         <!-- logo for regular state and mobile devices -->
         <span class="logo-lg"><img alt="<?php echo $system[0]->application_name;?>"
-                src="<?php echo base_url();?>uploads/logo/<?php echo $company_info[0]->logo;?>" class="brand-logo"
+                src="<?php echo $hdr_logo;?>" class="brand-logo"
                 style="width:32px;"> <b><?php echo $system[0]->application_name;?></b></span>
     </a>
     <!-- Header Navbar: style can be found in header.less -->

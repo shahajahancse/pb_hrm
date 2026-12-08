@@ -86,16 +86,19 @@ if ($theme[0]->sub_menu_icons != '') {
   $submenuicon = 'fa-circle-o';
 }
 ?>
-<?php if ($user_info[0]->profile_picture != '' && $user_info[0]->profile_picture != 'no file') { ?>
-  <?php $cpimg = base_url() . 'uploads/profile/' . $user_info[0]->profile_picture; ?>
-<?php } else { ?>
-  <?php if ($user_info[0]->gender == 'Male') { ?>
-    <?php $de_file = base_url() . 'uploads/profile/default_male.jpg'; ?>
-  <?php } else { ?>
-    <?php $de_file = base_url() . 'uploads/profile/default_female.jpg'; ?>
-  <?php } ?>
-  <?php $cpimg = $de_file; ?>
-<?php } ?>
+<?php
+$cpimg = '';
+if (!empty($user_info[0]->profile_picture) && $user_info[0]->profile_picture != 'no file' && file_exists(FCPATH . 'uploads/profile/' . $user_info[0]->profile_picture)) {
+  $cpimg = base_url('uploads/profile/' . $user_info[0]->profile_picture);
+} else {
+  $def_avatar = ($user_info[0]->gender == 'Male') ? 'default_male.jpg' : 'default_female.jpg';
+  if (file_exists(FCPATH . 'uploads/profile/' . $def_avatar)) {
+    $cpimg = base_url('uploads/profile/' . $def_avatar);
+  } else {
+    $cpimg = base_url('skin/img/' . $def_avatar);
+  }
+}
+?>
 <section class="sidebar">
   <!-- Sidebar user panel -->
   <div class="user-panel">
